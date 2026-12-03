@@ -1,16 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-  <link rel="stylesheet" href="./style.css">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Article | Beyond Westminster</title>
+
+  <link rel="stylesheet" href="./style.css">
   <script defer src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <script defer src="./articles.js"></script>
 </head>
 <body>
-  <main>
-    <a href="./articles.html">← All articles</a>
+  <header class="site-header">
+    <a class="wordmark" href="./index.html" aria-label="Beyond Westminster home">
+      Beyond<span>Westminster</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="./index.html#stories">Articles</a>
+    </nav>
+  </header>
+
+  <main class="reading-page">
+    <a href="./index.html#stories">← All articles</a>
     <p id="status" role="status">Loading article…</p>
 
     <article id="article-detail" hidden>
@@ -18,7 +28,7 @@
       <h1 id="headline"></h1>
       <p id="byline"></p>
       <p id="summary"></p>
-      <div id="body" style="white-space: pre-wrap"></div>
+      <div id="body"></div>
     </article>
   </main>
 </body>
