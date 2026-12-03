@@ -3,106 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Beyond Westminster | Youth Politics</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #faf7ef;
-      --ink: #18291f;
-      --accent: #a73625;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: Georgia, serif;
-    }
-
-    header, main, footer {
-      width: min(90%, 1050px);
-      margin-inline: auto;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      padding-block: 1.4rem;
-      border-bottom: 3px double var(--ink);
-    }
-
-    .masthead {
-      font-weight: bold;
-      font-size: clamp(1.15rem, 3vw, 1.7rem);
-      letter-spacing: -.05em;
-    }
-
-    nav, .button, footer {
-      font: 600 .95rem/1.5 system-ui, sans-serif;
-    }
-
-    nav a, footer a {
-      color: inherit;
-      text-underline-offset: .25em;
-    }
-
-    main { padding-block: clamp(4rem, 11vw, 8rem); }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(3.2rem, 9vw, 7.4rem);
-      line-height: .96;
-      font-weight: normal;
-      letter-spacing: -.065em;
-    }
-
-    h1 em { color: var(--accent); }
-
-    main p {
-      max-width: 37ch;
-      margin: 1.6rem 0 2rem;
-      font-size: clamp(1.15rem, 2.5vw, 1.45rem);
-      line-height: 1.5;
-    }
-
-    .button {
-      display: inline-block;
-      padding: .85rem 1.25rem;
-      background: var(--ink);
-      color: white;
-      text-decoration: none;
-      border-radius: .2rem;
-    }
-
-    .button:hover { background: #304c38; }
-    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-
-    footer {
-      border-top: 1px solid var(--ink);
-      padding-block: 1rem;
-      font-weight: 400;
-    }
-  </style>
+  <title>Beyond Westminster</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script defer src="./articles.js"></script>
 </head>
 <body>
-  <header>
-    <span class="masthead">Beyond Westminster</span>
+  <header class="site-header">
+    <a class="wordmark" href="./index.html" aria-label="Beyond Westminster home">
+      Beyond<span>Westminster</span>
+    </a>
     <nav aria-label="Main navigation">
-      <a href="./articles.html">Articles</a>
+      <a href="#stories">Articles</a>
     </nav>
   </header>
 
-  <main>
-    <h1>Politics from a<br><em>younger perspective.</em></h1>
-    <p>Young writers on the decisions that shape our lives,
-       from the House of Commons to the last bus home.</p>
-    <a class="button" href="./articles.html">Read the articles &rarr;</a>
+  <main class="front-page">
+    <h1 id="stories" class="section-heading">Articles</h1>
+    <p id="status" role="status">Loading articles…</p>
+    <div id="article-list"></div>
   </main>
-
-  <footer>Beyond Westminster &middot; Youth politics</footer>
 </body>
 </html>
