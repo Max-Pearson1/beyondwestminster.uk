@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Article | Beyond Westminster</title>
+  <script defer src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script defer src="./articles.js"></script>
+</head>
+<body>
+  <main>
+    <a href="./articles.html">← All articles</a>
+    <p id="status" role="status">Loading article…</p>
+
+    <article id="article-detail" hidden>
+      <p id="section"></p>
+      <h1 id="headline"></h1>
+      <p id="byline"></p>
+      <p id="summary"></p>
+      <div id="body" style="white-space: pre-wrap"></div>
+    </article>
+  </main>
+</body>
+</html>
