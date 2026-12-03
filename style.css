@@ -27,7 +27,50 @@ main {
   width: min(100% - 2.5rem, 68rem);
   margin-inline: auto;
 }
+.story-image,
+.lead-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 
+.story-image {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: 1rem;
+}
+
+.lead-image {
+  margin: 1.5rem 0;
+}
+
+.story-image[hidden],
+.lead-image[hidden] {
+  display: none;
+}
+
+/* On wider screens, the lead story pairs its image with its headline. */
+@media (min-width: 760px) {
+  #article-list article:first-child:has(.story-image:not([hidden])) {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    column-gap: 2rem;
+    align-content: start;
+  }
+
+  #article-list article:first-child > a:has(.story-image:not([hidden])) {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+  }
+
+  #article-list article:first-child:has(.story-image:not([hidden])) > :is(h2, p) {
+    grid-column: 2;
+  }
+
+  #article-list article:first-child .story-image {
+    margin-bottom: 0;
+  }
+}
 .site-header {
   display: flex;
   justify-content: space-between;
