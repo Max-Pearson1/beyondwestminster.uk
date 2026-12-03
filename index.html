@@ -1,30 +1,108 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meet our team | Beyond Westminster</title>
-<meta name="description" content="Meet the Beyond Westminster team.">
-<style>
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#242424;color:#fff;font-family:system-ui,-apple-system,sans-serif}
-body{display:flex;flex-direction:column}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 20px;background:#171717}
-h1{font-size:17px;margin:0;font-weight:600}
-a{color:#fff;text-underline-offset:4px}
-a:focus-visible{outline:3px solid #ffdd66;outline-offset:5px}
-main{flex:1;min-height:0}
-object{display:block;width:100%;height:100%;border:0}
-.fallback{padding:30px;max-width:600px;margin:auto;line-height:1.6}
-@media(max-width:500px){header{padding:12px;font-size:14px}h1{font-size:15px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beyond Westminster | Youth Politics</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #faf7ef;
+      --ink: #18291f;
+      --accent: #a73625;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Georgia, serif;
+    }
+
+    header, main, footer {
+      width: min(90%, 1050px);
+      margin-inline: auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-block: 1.4rem;
+      border-bottom: 3px double var(--ink);
+    }
+
+    .masthead {
+      font-weight: bold;
+      font-size: clamp(1.15rem, 3vw, 1.7rem);
+      letter-spacing: -.05em;
+    }
+
+    nav, .button, footer {
+      font: 600 .95rem/1.5 system-ui, sans-serif;
+    }
+
+    nav a, footer a {
+      color: inherit;
+      text-underline-offset: .25em;
+    }
+
+    main { padding-block: clamp(4rem, 11vw, 8rem); }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.2rem, 9vw, 7.4rem);
+      line-height: .96;
+      font-weight: normal;
+      letter-spacing: -.065em;
+    }
+
+    h1 em { color: var(--accent); }
+
+    main p {
+      max-width: 37ch;
+      margin: 1.6rem 0 2rem;
+      font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+      line-height: 1.5;
+    }
+
+    .button {
+      display: inline-block;
+      padding: .85rem 1.25rem;
+      background: var(--ink);
+      color: white;
+      text-decoration: none;
+      border-radius: .2rem;
+    }
+
+    .button:hover { background: #304c38; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+    footer {
+      border-top: 1px solid var(--ink);
+      padding-block: 1rem;
+      font-weight: 400;
+    }
+  </style>
 </head>
 <body>
-<header><h1>Meet our team</h1><a href="./BW%20Meet%20the%20team.pdf">Open PDF directly</a></header>
-<main>
-<object data="./BW%20Meet%20the%20team.pdf#view=FitH" type="application/pdf" aria-label="Beyond Westminster — Meet our team">
-<div class="fallback"><p>Your browser cannot display this PDF here.</p><p><a href="./BW%20Meet%20the%20team.pdf">Open the team PDF</a></p></div>
-</object>
-</main>
+  <header>
+    <span class="masthead">Beyond Westminster</span>
+    <nav aria-label="Main navigation">
+      <a href="./articles.html">Articles</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Politics from a<br><em>younger perspective.</em></h1>
+    <p>Young writers on the decisions that shape our lives,
+       from the House of Commons to the last bus home.</p>
+    <a class="button" href="./articles.html">Read the articles &rarr;</a>
+  </main>
+
+  <footer>Beyond Westminster &middot; Youth politics</footer>
 </body>
 </html>
