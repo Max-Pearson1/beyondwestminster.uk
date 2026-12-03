@@ -162,9 +162,9 @@ nav a, main > a {
   }
 
   .front-page #article-list article:first-child > a {
-    order: 1;
+    order: -1;
     width: min(100%, 57rem);
-    margin-top: 1.35rem;
+    margin-bottom: 1.35rem;
   }
 
   .front-page #article-list article:first-child .story-image {
