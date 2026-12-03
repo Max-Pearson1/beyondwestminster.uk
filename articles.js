@@ -1,9 +1,11 @@
+
 const feedUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vROi4nS8ZTfWyfSAFdyLl3tEDXTuuuJ3gOpSUtfQ3f1VBoJW2tVMVdkiRrBEodab32ijj6ArPav-T23/pub?gid=1740518763&single=true&output=csv";
-const statusMessage = document.getElementById("status");
 
 async function loadArticles() {
   const response = await fetch(feedUrl);
-  if (!response.ok) throw new Error("Could not load the article feed.");
+  if (!response.ok) {
+    throw new Error(`Article feed returned HTTP ${response.status}.`);
+  }
 
   const csv = await response.text();
   const result = Papa.parse(csv, {
@@ -12,81 +14,119 @@ async function loadArticles() {
     transformHeader: header => header.trim()
   });
 
-  const requiredHeaders = ["ID", "Headline", "Byline", "Section", "Summary", "Body"];
+  const required = ["ID", "Headline", "Byline", "Section", "Summary", "Body"];
   const headers = result.meta.fields || [];
-  if (!requiredHeaders.every(name => headers.includes(name))) {
-    throw new Error("The feed is missing one or more expected column headings.");
+
+  if (!required.every(name => headers.includes(name))) {
+    throw new Error("Check the CSV URL and the headings in the Published tab.");
   }
 
-  return result.data.filter(row => row.ID && row.Headline);
+  return result.data.filter(article => article.ID && article.Headline);
 }
-function setArticleImage(image, article) {
-  const filename = (article.Image || "").trim();
-  if (!filename) return false;
 
-  image.alt = (article.ImageAlt || "").trim();
-  image.addEventListener("error", () => {
-    image.hidden = true;
+function createPhoto(article, className) {
+  const filename = (article.Image || "").trim();
+  if (!filename) return null;
+
+  const photo = document.createElement("img");
+  photo.className = className;
+  photo.alt = (article.ImageAlt || "").trim();
+  photo.decoding = "async";
+
+  // Keep photos responsive even before the image CSS is added.
+  photo.style.maxWidth = "100%";
+  photo.style.height = "auto";
+
+  photo.addEventListener("error", () => {
+    const photoLink = photo.closest("a");
+    if (photoLink) {
+      photoLink.remove();
+    } else {
+      photo.remove();
+    }
   }, { once: true });
 
-  image.src = `./images/${encodeURIComponent(filename)}`;
-  image.hidden = false;
-  return true;
+  photo.src = `./images/${encodeURIComponent(filename)}`;
+  return photo;
 }
-function showArticleList(articles, list) {
-  statusMessage.textContent = articles.length ? "" : "No articles published yet.";
 
+function showArticleList(articles, list) {
   for (const article of articles) {
     const card = document.createElement("article");
-    const heading = document.createElement("h2");
-    const link = document.createElement("a");
-    const credit = document.createElement("p");
-    const summary = document.createElement("p");
+    const url = `./article.html?${new URLSearchParams({ id: article.ID })}`;
 
-    const query = new URLSearchParams({ id: article.ID });
-    link.href = `./article.html?${query}`;
-    link.textContent = article.Headline;
-    credit.textContent = [article.Section, article.Byline].filter(Boolean).join(" · ");
+    const photo = createPhoto(article, "story-image");
+    if (photo) {
+      photo.loading = list.children.length === 0 ? "eager" : "lazy";
+
+      const photoLink = document.createElement("a");
+      photoLink.href = url;
+      photoLink.setAttribute("aria-label", `Read ${article.Headline}`);
+      photoLink.append(photo);
+      card.append(photoLink);
+    }
+
+    const heading = document.createElement("h2");
+    const headlineLink = document.createElement("a");
+    headlineLink.href = url;
+    headlineLink.textContent = article.Headline;
+    heading.append(headlineLink);
+
+    const credit = document.createElement("p");
+    credit.textContent = [article.Section, article.Byline]
+      .filter(Boolean)
+      .join(" · ");
+
+    const summary = document.createElement("p");
     summary.textContent = article.Summary;
 
-    heading.append(link);
     card.append(heading, credit, summary);
     list.append(card);
   }
+
+  return articles.length ? "" : "No articles published yet.";
 }
 
 function showArticle(articles) {
   const id = new URLSearchParams(window.location.search).get("id");
   const article = articles.find(row => row.ID === id);
-
-  if (!article) {
-    statusMessage.textContent = "This article is unavailable.";
-    return;
-  }
+  if (!article) return "This article is unavailable.";
 
   document.title = `${article.Headline} | Beyond Westminster`;
   document.getElementById("section").textContent = article.Section;
   document.getElementById("headline").textContent = article.Headline;
+  document.getElementById("summary").textContent = article.Summary;
   document.getElementById("byline").textContent =
     article.Byline ? `By ${article.Byline}` : "";
-  document.getElementById("summary").textContent = article.Summary;
-  document.getElementById("body").textContent = article.Body;
+
+  const body = document.getElementById("body");
+  body.textContent = article.Body;
+
+  // Support article.html both with and without an existing image placeholder.
+  document.getElementById("lead-image")?.remove();
+  const photo = createPhoto(article, "lead-image");
+  if (photo) {
+    photo.id = "lead-image";
+    body.before(photo);
+  }
+
   document.getElementById("article-detail").hidden = false;
-  statusMessage.textContent = "";
+  return "";
 }
 
 async function start() {
+  const status = document.getElementById("status");
+
   try {
     const articles = await loadArticles();
     const list = document.getElementById("article-list");
-    if (list) {
-      showArticleList(articles, list);
-    } else {
-      showArticle(articles);
-    }
+
+    status.textContent = list
+      ? showArticleList(articles, list)
+      : showArticle(articles);
   } catch (error) {
-    console.error(error);
-    statusMessage.textContent = "Articles couldn’t be loaded. Please try again later.";
+    console.error("Beyond Westminster:", error);
+    status.textContent = "Articles couldn’t be loaded. Please try again later.";
   }
 }
 
