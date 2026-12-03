@@ -20,7 +20,19 @@ async function loadArticles() {
 
   return result.data.filter(row => row.ID && row.Headline);
 }
+function setArticleImage(image, article) {
+  const filename = (article.Image || "").trim();
+  if (!filename) return false;
 
+  image.alt = (article.ImageAlt || "").trim();
+  image.addEventListener("error", () => {
+    image.hidden = true;
+  }, { once: true });
+
+  image.src = `./images/${encodeURIComponent(filename)}`;
+  image.hidden = false;
+  return true;
+}
 function showArticleList(articles, list) {
   statusMessage.textContent = articles.length ? "" : "No articles published yet.";
 
