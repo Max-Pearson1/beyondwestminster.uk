@@ -1,0 +1,119 @@
+:root {
+  --paper: #faf9f6;
+  --ink: #201e20;
+  --muted: #615c60;
+  --accent: #842546;
+  --rule: #d6d0ce;
+  --sans: system-ui, -apple-system, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  border-top: 5px solid var(--accent);
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.55 var(--sans);
+}
+
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+[hidden] { display: none; }
+
+.site-header,
+main {
+  width: min(100% - 2.5rem, 68rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.2rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.wordmark {
+  font: bold clamp(1.4rem, 3vw, 2.4rem)/1 var(--serif);
+  letter-spacing: -.065em;
+  text-decoration: none;
+}
+
+.wordmark span { color: var(--accent); }
+
+nav a, main > a {
+  font-size: .92rem;
+  text-underline-offset: .25em;
+}
+
+.front-page { padding-bottom: 4rem; }
+
+.section-heading {
+  margin: 2rem 0 0;
+  color: var(--accent);
+  font: 700 .85rem/1.4 var(--sans);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+#article-list article {
+  padding-block: 1.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+#article-list h2 {
+  margin: 0;
+  max-width: 34ch;
+  font: 500 clamp(1.6rem, 3vw, 2.4rem)/1.12 var(--serif);
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+
+#article-list article:first-child h2 {
+  max-width: 25ch;
+  font-size: clamp(2.4rem, 5.8vw, 4.8rem);
+}
+
+#article-list h2 a { text-decoration: none; }
+#article-list h2 a:hover { color: var(--accent); }
+
+#article-list p { max-width: 62ch; margin: .65rem 0 0; }
+#article-list h2 + p, #byline, #status {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+#status:empty { display: none; }
+
+/* The individual article page */
+.reading-page {
+  max-width: 44rem;
+  padding-block: 2rem 5rem;
+}
+
+#article-detail { margin-top: 2rem; }
+#section { color: var(--accent); font-weight: 700; }
+
+#headline {
+  margin: .5rem 0;
+  font: 500 clamp(2.4rem, 6vw, 4.2rem)/1.04 var(--serif);
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+
+#summary {
+  margin-block: 1.5rem;
+  font: 1.3rem/1.5 var(--serif);
+}
+
+#body {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.5rem;
+  font: 1.15rem/1.75 var(--serif);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
