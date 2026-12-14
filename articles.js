@@ -33,10 +33,6 @@ function createPhoto(article, className) {
   photo.alt = (article.ImageAlt || "").trim();
   photo.decoding = "async";
 
-  // Keep photos responsive even before the image CSS is added.
-  photo.style.maxWidth = "100%";
-  photo.style.height = "auto";
-
   photo.addEventListener("error", () => {
     const photoLink = photo.closest("a");
     if (photoLink) {
@@ -50,9 +46,20 @@ function createPhoto(article, className) {
   return photo;
 }
 
+// IDs are Google Sheets submission timestamps (serial days, including time).
+function selectStories(articles, home) {
+  const sorted = [...articles].sort((a, b) => Number(b.ID) - Number(a.ID));
+  if (!home) return { stories: sorted };
+  const feature = sorted.find(row => row.Status === "Featured") || sorted[0];
+  const recent = sorted.filter(row => row.ID !== feature.ID).slice(0, 9);
+  return { feature, stories: feature ? [feature, ...recent] : [] };
+}
+
 function showArticleList(articles, list) {
-  for (const article of articles) {
+  const { feature, stories } = selectStories(articles, list.hasAttribute("data-home"));
+  for (const article of stories) {
     const card = document.createElement("article");
+    if (article === feature) card.className = "feature";
     const url = `./article.html?${new URLSearchParams({ id: article.ID })}`;
 
     const photo = createPhoto(article, "story-image");
