@@ -3,10 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=./index.html#stories">
-  <title>Articles | Beyond Westminster</title>
+  <title>All articles | Beyond Westminster</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script defer src="./articles.js"></script>
 </head>
 <body>
-  <a href="./index.html#stories">Read the latest articles on Beyond Westminster</a>
+  <header class="site-header">
+    <a class="wordmark" href="./index.html" aria-label="Beyond Westminster home">
+      Beyond<span>Westminster</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="./index.html">Home</a>
+    </nav>
+  </header>
+
+  <main class="front-page">
+    <h1 id="stories" class="section-heading">All articles</h1>
+    <p id="status" role="status">Loading articles…</p>
+    <div id="article-list"></div>
+  </main>
 </body>
 </html>
