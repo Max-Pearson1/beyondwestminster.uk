@@ -204,7 +204,7 @@ nav a, main > a {
 }
 .newsletter-signup .sender-form-field {
   width: 100%;
-  max-width: 44rem;
+  max-width: 560px;
   margin-inline: auto;
 }
 .newsletter-page {
