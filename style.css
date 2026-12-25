@@ -187,3 +187,33 @@ nav a, main > a {
   .feature .story-image { aspect-ratio: 16 / 9; }
   .site-header { gap: .5rem; flex-wrap: wrap; }
 }
+
+/* Newsletter sign-up */
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+  align-items: center;
+}
+.newsletter-signup {
+  width: 100%;
+  min-width: 0;
+  margin-block: 2rem;
+  padding-block: 1.5rem;
+  border-block: 1px solid var(--rule);
+}
+.newsletter-signup .sender-form-field {
+  width: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+}
+.newsletter-page {
+  max-width: 44rem;
+  padding-block: 2rem 5rem;
+}
+.newsletter-page h1 {
+  margin: 0;
+  font: 500 clamp(2.4rem, 6vw, 4.2rem)/1.08 var(--serif);
+  letter-spacing: -.045em;
+}
+.newsletter-page .newsletter-signup { margin-top: 1.5rem; }
