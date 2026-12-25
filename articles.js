@@ -100,6 +100,31 @@ function showArticle(articles) {
   if (!article) return "This article is unavailable.";
 
   document.title = `${article.Headline} | Beyond Westminster`;
+
+  // Add article-specific metadata once the published feed has loaded.
+  const canonical = new URL("/article.html", window.location.origin);
+  canonical.searchParams.set("id", article.ID);
+  const canonicalLink = document.querySelector('link[rel="canonical"]') || document.createElement("link");
+  canonicalLink.rel = "canonical";
+  canonicalLink.href = canonical.href;
+  if (!canonicalLink.isConnected) document.head.append(canonicalLink);
+
+  function setMeta(attribute, name, value) {
+    const element = document.querySelector(`meta[${attribute}="${name}"]`) || document.createElement("meta");
+    element.setAttribute(attribute, name);
+    element.content = value;
+    if (!element.isConnected) document.head.append(element);
+  }
+  const description = (article.Summary || article.Body || "").trim().replace(/\s+/g, " ").slice(0, 200);
+  setMeta("name", "description", description);
+  setMeta("property", "og:title", article.Headline);
+  setMeta("property", "og:description", description);
+  setMeta("property", "og:url", canonical.href);
+  const image = (article.Image || "").trim();
+  if (image) {
+    setMeta("property", "og:image", new URL(`/images/${encodeURIComponent(image)}`, window.location.origin).href);
+    setMeta("name", "twitter:card", "summary_large_image");
+  }
   document.getElementById("section").textContent = article.Section;
   document.getElementById("headline").textContent = article.Headline;
   document.getElementById("summary").textContent = article.Summary;
