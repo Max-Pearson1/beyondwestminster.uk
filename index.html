@@ -12,7 +12,7 @@
   <meta property="og:description" content="Independent political journalism, analysis and youth perspectives on British politics. Explore articles, opinions and the BW newsletter.">
   <meta property="og:url" content="https://beyondwestminster.uk/">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="./style.css?v=20261225-2">
+  <link rel="stylesheet" href="./style.css?v=20261225-3">
   <script defer src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <script defer src="./articles.js"></script>
   <script>
@@ -33,6 +33,7 @@
     })(window, document, 'script', 'https://cdn.sender.net/accounts_resources/universal.js', 'sender');
     sender('e2d3b3b53b0156')
   </script>
+  <script defer src="./analytics.js?v=20261225-1"></script>
 </head>
 <body>
   <header class="site-header">
@@ -61,5 +62,21 @@
          style="width:100%; max-width:100%; aspect-ratio:480/160; padding-bottom:22px; box-sizing:content-box; margin-inline:auto"></div>
     <script src="https://snapwidget.com/js/snapwidget-embed.js" async></script>
   </main>
+  <footer class="site-footer">
+    <a href="./privacy.html">Privacy &amp; cookies</a>
+    <button type="button" id="bw-cookie-settings" class="cookie-settings" aria-controls="bw-cookie-banner" hidden>Cookie settings</button>
+  </footer>
+  <aside id="bw-cookie-banner" class="cookie-banner" aria-labelledby="bw-cookie-title" hidden>
+    <div class="cookie-inner">
+      <div class="cookie-copy">
+        <h2 id="bw-cookie-title">Your privacy matters</h2>
+        <p>With your permission, we use Google Analytics cookies to understand how people read Beyond Westminster and improve the website. You can decline and still use the site. <a href="./privacy.html">Privacy &amp; cookies</a></p>
+      </div>
+      <div class="cookie-actions">
+        <button type="button" id="bw-cookie-decline">Decline analytics</button>
+        <button type="button" id="bw-cookie-accept">Accept analytics</button>
+      </div>
+    </div>
+  </aside>
 </body>
 </html>
