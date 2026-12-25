@@ -115,6 +115,13 @@ function showArticle(articles) {
   if (photo) {
     photo.id = "lead-image";
     body.before(photo);
+    const credit = (article.ImageCredit || "").trim();
+    if (credit) {
+      const caption = document.createElement("small");
+      caption.textContent = "Image: " + credit;
+      photo.addEventListener("error", () => caption.remove(), { once: true });
+      photo.after(caption);
+    }
   }
 
   document.getElementById("article-detail").hidden = false;
