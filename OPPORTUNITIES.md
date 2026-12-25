@@ -1,0 +1,6 @@
+# BW Opportunities editorial workflow
+The Published tab of the dedicated public-only Google Sheet is the website feed.
+Do not add submissions, contact details, private notes, or unpublished material to this tab; anything in it is publicly accessible, regardless of Status. Keep email submissions private.
+Review the official link and the eligibility, location, dates and description before adding a row. Use a unique lowercase ID of letters, digits and hyphens; use the category names Youth voice, Work experience, Training, Volunteering, Events, Funding, Other. Set Deadline to YYYY-MM-DD or Rolling, and Last checked to YYYY-MM-DD. Only Published rows dated within the last 30 days appear on the site, and fixed deadlines disappear after their date in UK time. Remove withdrawn listings promptly. Update Last checked after revisiting the source. Google may take several minutes to republish changes.
+The public submission form opens an email draft addressed to admin@beyondwestminster.uk; nothing is posted automatically. Do not copy private applicant data to the public sheet.
+Analytics records opportunity_apply_click only after optional analytics consent; link clicks do not prove completed applications.
