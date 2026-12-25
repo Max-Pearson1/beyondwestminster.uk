@@ -12,9 +12,10 @@
   <meta property="og:description" content="Read political articles, analysis and opinions from Beyond Westminster, a youth-focused political publication.">
   <meta property="og:url" content="https://beyondwestminster.uk/articles.html">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="./style.css?v=20261225-2">
+  <link rel="stylesheet" href="./style.css?v=20261225-3">
   <script defer src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <script defer src="./articles.js"></script>
+  <script defer src="./analytics.js?v=20261225-1"></script>
 </head>
 <body>
   <header class="site-header">
@@ -32,5 +33,21 @@
     <p id="status" role="status">Loading articles…</p>
     <div id="article-list"></div>
   </main>
+  <footer class="site-footer">
+    <a href="./privacy.html">Privacy &amp; cookies</a>
+    <button type="button" id="bw-cookie-settings" class="cookie-settings" aria-controls="bw-cookie-banner" hidden>Cookie settings</button>
+  </footer>
+  <aside id="bw-cookie-banner" class="cookie-banner" aria-labelledby="bw-cookie-title" hidden>
+    <div class="cookie-inner">
+      <div class="cookie-copy">
+        <h2 id="bw-cookie-title">Your privacy matters</h2>
+        <p>With your permission, we use Google Analytics cookies to understand how people read Beyond Westminster and improve the website. You can decline and still use the site. <a href="./privacy.html">Privacy &amp; cookies</a></p>
+      </div>
+      <div class="cookie-actions">
+        <button type="button" id="bw-cookie-decline">Decline analytics</button>
+        <button type="button" id="bw-cookie-accept">Accept analytics</button>
+      </div>
+    </div>
+  </aside>
 </body>
 </html>

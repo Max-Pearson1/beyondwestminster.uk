@@ -166,6 +166,10 @@ async function start() {
   } catch (error) {
     console.error("Beyond Westminster:", error);
     status.textContent = "Articles couldn’t be loaded. Please try again later.";
+  } finally {
+    if (document.getElementById("article-detail")) {
+      document.dispatchEvent(new Event("bw:article-ready"));
+    }
   }
 }
 
