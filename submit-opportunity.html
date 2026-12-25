@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Submit an opportunity | Beyond Westminster</title>
+  <meta name="description" content="Suggest an opportunity for Beyond Westminster's youth opportunities directory.">
+  <link rel="canonical" href="https://beyondwestminster.uk/submit-opportunity.html">
+  <link rel="stylesheet" href="./style.css?v=20261225-4">
+  
+  <script defer src="./analytics.js?v=20261225-2"></script>
+  <script defer src="./submit-opportunity.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="./index.html" aria-label="Beyond Westminster home">Beyond<span>Westminster</span></a>
+    <nav aria-label="Main navigation">
+      <a href="./articles.html">Articles</a>
+      <a href="./opportunities.html">Opportunities</a>
+      <a href="./newsletter.html">Newsletter</a>
+    </nav>
+  </header>
+  <main class="opp-page opp-submit">
+    <a href="./opportunities.html">Back to opportunities</a>
+    <h1>Submit an opportunity</h1>
+    <p>Tell us about a relevant opportunity for young people. Our editorial team will review the details before deciding whether to list it.</p>
+    <form id="opp-submit-form" class="opp-submit-form">
+      <label>Opportunity title <input name="Title" required maxlength="100"></label>
+      <label>Organisation <input name="Organisation" required maxlength="100"></label>
+      <label>Category <select name="Category" required><option value="">Select a category</option><option>Youth voice</option><option>Work experience</option><option>Training</option><option>Volunteering</option><option>Events</option><option>Funding</option><option>Other</option></select></label>
+      <label>Location <input name="Location" required maxlength="100" placeholder="e.g. Online, London, UK-wide"></label>
+      <label>Eligibility <input name="Eligibility" required maxlength="160" placeholder="Age range and other requirements"></label>
+      <label>Deadline (leave blank if rolling) <input name="Deadline" type="date"></label>
+      <label>Official opportunity link <input name="URL" type="url" required maxlength="400" placeholder="https://"></label>
+      <label>Short description <textarea name="Summary" rows="4" maxlength="600" required></textarea></label>
+      <p class="opp-note">Provide public listing information only. Your email app will open with these details ready to send to the BW team. Do not include personal information about applicants.</p>
+      <button class="opp-primary" type="submit">Open submission email</button>
+      <p role="status" id="opp-submit-status"></p>
+    </form>
+    <p>If your email app does not open, email the details to <a href="mailto:admin@beyondwestminster.uk">admin@beyondwestminster.uk</a>.</p>
+  </main>
+  <footer class="site-footer">
+    <a href="./privacy.html">Privacy &amp; cookies</a>
+    <button type="button" id="bw-cookie-settings" class="cookie-settings" aria-controls="bw-cookie-banner" hidden>Cookie settings</button>
+  </footer>
+  <aside id="bw-cookie-banner" class="cookie-banner" aria-labelledby="bw-cookie-title" hidden>
+    <div class="cookie-inner">
+      <div class="cookie-copy">
+        <h2 id="bw-cookie-title">Your privacy matters</h2>
+        <p>With your permission, we use Google Analytics cookies to understand how people read Beyond Westminster and improve the website. You can decline and still use the site. <a href="./privacy.html">Privacy &amp; cookies</a></p>
+      </div>
+      <div class="cookie-actions">
+        <button type="button" id="bw-cookie-decline">Decline analytics</button>
+        <button type="button" id="bw-cookie-accept">Accept analytics</button>
+      </div>
+    </div>
+  </aside>
+</body>
+</html>

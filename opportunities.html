@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opportunities | Beyond Westminster</title>
+  <meta name="description" content="Discover youth voice, work experience, training and other opportunities for young people.">
+  <link rel="canonical" href="https://beyondwestminster.uk/opportunities.html">
+  <link rel="stylesheet" href="./style.css?v=20261225-4">
+  <script defer src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script defer src="./analytics.js?v=20261225-2"></script>
+  <script defer src="./opportunities.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="./index.html" aria-label="Beyond Westminster home">Beyond<span>Westminster</span></a>
+    <nav aria-label="Main navigation">
+      <a href="./articles.html">Articles</a>
+      <a href="./opportunities.html" aria-current="page">Opportunities</a>
+      <a href="./newsletter.html">Newsletter</a>
+    </nav>
+  </header>
+  <main class="opp-page">
+    <section class="opp-intro">
+      <div>
+        <h1>Opportunities</h1>
+        <p>Find ways to get involved, make change and build your future.</p>
+      </div>
+      <a class="opp-secondary" href="./submit-opportunity.html">Submit an opportunity</a>
+    </section>
+    <section class="opp-filters" aria-label="Filter opportunities">
+      <label class="opp-search">Search <input id="opp-search" type="search" placeholder="Search opportunities"></label>
+      <label>Category <select id="opp-category"><option value="">All categories</option></select></label>
+      <label>Location <select id="opp-location"><option value="">All locations</option></select></label>
+      <label>Deadline <select id="opp-deadline"><option value="">Any deadline</option><option value="soon">Next 30 days</option><option value="dated">Fixed deadlines</option><option value="rolling">Rolling</option></select></label>
+      <button type="button" id="opp-clear">Clear filters</button>
+    </section>
+    <p class="opp-status" id="opp-status" role="status" aria-live="polite">Loading opportunities…</p>
+    <div id="opp-list" class="opp-grid"></div>
+    <noscript><p>Enable JavaScript to browse listings.</p></noscript>
+    <p class="opp-note">Listings are selected by BW. Check eligibility, dates and terms directly with the provider before applying. BW does not process applications.</p>
+    <aside class="opp-news"><div><h2>Don't miss the next opportunity.</h2><p>Get Beyond Westminster in your inbox.</p></div><a class="opp-primary" href="./newsletter.html">Join the BW Briefing</a></aside>
+  </main>
+  <footer class="site-footer">
+    <a href="./privacy.html">Privacy &amp; cookies</a>
+    <button type="button" id="bw-cookie-settings" class="cookie-settings" aria-controls="bw-cookie-banner" hidden>Cookie settings</button>
+  </footer>
+  <aside id="bw-cookie-banner" class="cookie-banner" aria-labelledby="bw-cookie-title" hidden>
+    <div class="cookie-inner">
+      <div class="cookie-copy">
+        <h2 id="bw-cookie-title">Your privacy matters</h2>
+        <p>With your permission, we use Google Analytics cookies to understand how people read Beyond Westminster and improve the website. You can decline and still use the site. <a href="./privacy.html">Privacy &amp; cookies</a></p>
+      </div>
+      <div class="cookie-actions">
+        <button type="button" id="bw-cookie-decline">Decline analytics</button>
+        <button type="button" id="bw-cookie-accept">Accept analytics</button>
+      </div>
+    </div>
+  </aside>
+</body>
+</html>
