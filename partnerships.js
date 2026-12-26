@@ -1,7 +1,7 @@
 (() => {
   "use strict";
-  // Set to the deployed Apps Script /exec URL before merging this branch.
-  const endpoint = "";
+  // Public write-only Apps Script endpoint; the Sheet remains private.
+  const endpoint = "https://script.google.com/macros/s/AKfycbygs8k2SCt0GRkRKrro1ZkSsVV6Kul0KHZf-vzmU7fG3jflv4JYEV3jwcsH6Pdp66hp/exec";
   const form = document.querySelector("#partnership-form");
   const fields = document.querySelector("#partnership-fields");
   const status = document.querySelector("#partnership-status");
