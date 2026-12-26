@@ -13,3 +13,7 @@ The public Work with us page posts directly to a separately deployed Google Apps
 7. Once the deployment and test succeed, merge the branch. Check the public page and repeat a test if necessary.
 
 The server performs validation, formula-injection protection, a honeypot and best-effort short-window throttling. These reduce accidental duplicates and basic spam; monitor the sheet and quotas for abuse. The form does not send proposal/contact data to GA4. The site displays an unavailable message and email route until a valid endpoint is configured.
+
+## Update: in-page acknowledgement (v2)
+
+The site submits a simple URL-encoded POST with `responseMode=api` and reads the JSON acknowledgement via ContentService. The current live form will still work while the backend is updated, because requests without that parameter retain the original HTML confirmation. Update Code.gs, then use Deploy → Manage deployments → Edit → New version → Deploy, keeping the existing web-app URL and script properties. Check `/exec?responseMode=api` displays the v2 health result, then deploy the website update and test a real submission with its confirmation on the BW page. Cross-origin response access must be verified in a real browser; network errors retain form values and do not claim a submission was received.
