@@ -10,15 +10,44 @@
   form.action = endpoint;
   fields.disabled = false;
   status.textContent = "";
-  form.addEventListener("submit", event => {
-    if (!form.reportValidity()) { event.preventDefault(); return; }
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (fields.disabled || !form.reportValidity()) return;
     if (form.elements.companyFax.value) {
-      event.preventDefault();
       status.textContent = "Please try again or contact us by email.";
       return;
     }
+    const body = new URLSearchParams(new FormData(form));
+    body.set("responseMode", "api");
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 30000);
+    fields.disabled = true;
     status.textContent = "Sending enquiry…";
-    // A standard POST opens the server response. Only the server can confirm
-    // that a row was saved; there is no optimistic or opaque-fetch success.
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        body,
+        redirect: "follow",
+        credentials: "omit",
+        signal: controller.signal
+      });
+      if (!response.ok) throw new Error("HTTP error");
+      const result = await response.json();
+      if (result.kind !== "submission" || typeof result.ok !== "boolean") {
+        throw new Error("Unexpected response");
+      }
+      if (result.ok === true) {
+        form.reset();
+        status.textContent = "Thank you. Your enquiry has been received by the Beyond Westminster team.";
+      } else {
+        status.textContent = typeof result.message === "string" ? result.message :
+          "Your enquiry could not be confirmed. Please contact us by email.";
+      }
+    } catch (_) {
+      status.textContent = "We couldn't confirm receipt of your enquiry. Please contact admin@beyondwestminster.uk before trying again, as it may already have been received.";
+    } finally {
+      clearTimeout(timer);
+      fields.disabled = false;
+    }
   });
 })();

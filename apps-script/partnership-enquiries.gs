@@ -3,20 +3,27 @@ const SHEET_NAME = "Enquiries";
 const TYPES = ["Opportunity provider", "Editorial collaboration", "Sponsorship", "Other"];
 const RETURN_URL = "https://beyondwestminster.uk/partnerships.html";
 
-function doGet() {
+function doGet(e) {
+  if (e && e.parameter && e.parameter.responseMode === "api") {
+    return jsonResponse_({kind: "health", version: 2});
+  }
   return resultPage_(false, "Please use the partnership enquiry form on Beyond Westminster.");
 }
 function doPost(e) {
+  const api = !!(e && e.parameter && e.parameter.responseMode === "api");
+  const respond = (success, message) => api
+    ? jsonResponse_({kind: "submission", ok: success, message: message})
+    : resultPage_(success, message);
   let lock;
   try {
-    if (!e || !e.postData || e.postData.length > 20000) return resultPage_(false, "Invalid enquiry.");
+    if (!e || !e.postData || e.postData.length > 20000) return respond(false, "Invalid enquiry.");
     const p = e.parameter || {};
     const read = (key, max, required) => {
       const s = String(p[key] || "").trim();
       if ((required && !s) || s.length > max) throw new Error("VALIDATION");
       return s;
     };
-    if (p.companyFax) return resultPage_(false, "Please use the enquiry form or contact us by email.");
+    if (p.companyFax) return respond(false, "Please use the enquiry form or contact us by email.");
     const name = read("contactName", 100, true);
     const org = read("organisation", 150, true);
     const email = read("email", 254, true);
@@ -30,13 +37,13 @@ function doPost(e) {
     const id = PropertiesService.getScriptProperties().getProperty("BW_ENQUIRIES_SHEET_ID");
     if (!id) throw new Error("CONFIG");
     lock = LockService.getScriptLock();
-    if (!lock.tryLock(10000)) return resultPage_(false, "The form is busy. Please try again shortly.");
+    if (!lock.tryLock(10000)) return respond(false, "The form is busy. Please try again shortly.");
     const cache = CacheService.getScriptCache();
     const emailKey = "enquiry:" + Utilities.base64EncodeWebSafe(
       Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, email.toLowerCase())
     );
     const count = Number(cache.get("minute-count") || 0);
-    if (cache.get(emailKey) || count >= 25) return resultPage_(false, "Please wait a minute before submitting again.");
+    if (cache.get(emailKey) || count >= 25) return respond(false, "Please wait a minute before submitting again.");
     const sheet = SpreadsheetApp.openById(id).getSheetByName(SHEET_NAME);
     if (!sheet) throw new Error("CONFIG");
     const safe = s => /^[=+\-@\t\r\n]/.test(s) ? "'" + s : s;
@@ -47,14 +54,19 @@ function doPost(e) {
       cache.put(emailKey, "1", 60);
       cache.put("minute-count", String(count + 1), 60);
     } catch (_) {}
-    return resultPage_(true, "Thank you. Your enquiry has been received by the Beyond Westminster team.");
+    return respond(true, "Thank you. Your enquiry has been received by the Beyond Westminster team.");
   } catch (error) {
-    return resultPage_(false, error.message === "VALIDATION" ?
+    return respond(false, error.message === "VALIDATION" ?
       "Please check that all required details are valid." :
       "We could not confirm that your enquiry was saved. Please contact us by email if the problem persists.");
   } finally {
     if (lock && lock.hasLock()) lock.releaseLock();
   }
+}
+
+function jsonResponse_(payload) {
+  return ContentService.createTextOutput(JSON.stringify(payload))
+    .setMimeType(ContentService.MimeType.JSON);
 }
 
 function resultPage_(success, message) {
