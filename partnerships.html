@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work with us | Beyond Westminster</title>
+  <meta name="description" content="Partner with Beyond Westminster through youth opportunities, editorial collaboration and sponsorship.">
+  <link rel="canonical" href="https://beyondwestminster.uk/partnerships.html">
+  <link rel="stylesheet" href="./style.css?v=20261226-1">
+  
+  <script defer src="./analytics.js?v=20261225-2"></script>
+  <script defer src="./partnerships.js?v=20261226-1"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="./index.html" aria-label="Beyond Westminster home">Beyond<span>Westminster</span></a>
+    <nav aria-label="Main navigation">
+      <a href="./articles.html">Articles</a>
+      <a href="./opportunities.html">Opportunities</a>
+      <a href="./newsletter.html">Newsletter</a>
+      <a href="./partnerships.html" aria-current="page">Work with us</a>
+    </nav>
+  </header>
+  <main class="opp-page partnership-page">
+    <section class="opp-intro">
+      <div>
+        <h1>Work with us</h1>
+        <p>Help young people access opportunities, engage with politics and have their voices heard.</p>
+      </div>
+      <a class="opp-secondary" href="#enquire">Make an enquiry</a>
+    </section>
+    <div class="partnership-layout">
+      <section class="partnership-options" aria-label="Ways to work with us">
+        <h2>How we can work together</h2>
+        <article>
+          <h3>Opportunity providers</h3>
+          <p>Share relevant work experience, volunteering, training, events and youth voice opportunities through our <a href="./opportunities.html">opportunities directory</a>.</p>
+        </article>
+        <article>
+          <h3>Editorial collaboration</h3>
+          <p>Explore interviews, joint projects and campaigns that inform young people and amplify youth perspectives.</p>
+        </article>
+        <article>
+          <h3>Sponsorship</h3>
+          <p>Discuss ways to support our independent youth journalism and help us grow. Sponsorship does not guarantee editorial coverage or influence over our reporting.</p>
+        </article>
+      </section>
+      <section class="partnership-enquiry" id="enquire">
+        <h2>Make a partnership enquiry</h2>
+        <p>Tell us about your organisation and how you'd like to work with Beyond Westminster.</p>
+        <form id="partnership-form" class="opp-submit-form" method="post">
+          <fieldset id="partnership-fields" disabled>
+            <label>Contact name <input name="contactName" autocomplete="name" maxlength="100" required></label>
+            <label>Organisation <input name="organisation" autocomplete="organization" maxlength="150" required></label>
+            <label>Email address <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+            <label>Organisation website (optional) <input name="website" type="url" autocomplete="url" maxlength="400" placeholder="https://"></label>
+            <label>Partnership type
+              <select name="partnershipType" required>
+                <option value="">Select a type</option>
+                <option>Opportunity provider</option>
+                <option>Editorial collaboration</option>
+                <option>Sponsorship</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Details of your proposal <textarea name="proposal" rows="6" maxlength="2000" required></textarea></label>
+            <div class="partnership-trap" aria-hidden="true"><label>Leave this field blank <input name="companyFax" tabindex="-1" autocomplete="off"></label></div>
+            <p class="opp-note">We use these details to review and respond to your enquiry. Please don't include sensitive personal information. Read our <a href="./privacy.html#partnership-enquiries">privacy notice</a>.</p>
+            <button class="opp-primary" type="submit">Send enquiry</button>
+          </fieldset>
+          <p role="status" id="partnership-status">The online form is currently unavailable. Please email <a href="mailto:admin@beyondwestminster.uk">admin@beyondwestminster.uk</a>.</p>
+        </form>
+        <p class="partnership-contact">Prefer email? <a href="mailto:admin@beyondwestminster.uk">admin@beyondwestminster.uk</a></p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <a href="./privacy.html">Privacy &amp; cookies</a>
+    <button type="button" id="bw-cookie-settings" class="cookie-settings" aria-controls="bw-cookie-banner" hidden>Cookie settings</button>
+  </footer>
+  <aside id="bw-cookie-banner" class="cookie-banner" aria-labelledby="bw-cookie-title" hidden>
+    <div class="cookie-inner">
+      <div class="cookie-copy">
+        <h2 id="bw-cookie-title">Your privacy matters</h2>
+        <p>With your permission, we use Google Analytics cookies to understand how people read Beyond Westminster and improve the website. You can decline and still use the site. <a href="./privacy.html">Privacy &amp; cookies</a></p>
+      </div>
+      <div class="cookie-actions">
+        <button type="button" id="bw-cookie-decline">Decline analytics</button>
+        <button type="button" id="bw-cookie-accept">Accept analytics</button>
+      </div>
+    </div>
+  </aside>
+</body>
+</html>
