@@ -55,12 +55,21 @@ function selectStories(articles, home) {
   return { feature, stories: feature ? [feature, ...recent] : [] };
 }
 
+// Only link to static pages confirmed to exist in this deployment.
+function staticArticleUrl(id) {
+  const manifest = document.querySelector('meta[name="bw-static-article-ids"]');
+  const ids = (manifest?.content || "").split(",");
+  return /^\d{1,10}(?:\.\d{1,20})?$/.test(id) && ids.includes(id)
+    ? `/articles/${id}.html` : null;
+}
+
 function showArticleList(articles, list) {
+  list.replaceChildren();
   const { feature, stories } = selectStories(articles, list.hasAttribute("data-home"));
   for (const article of stories) {
     const card = document.createElement("article");
     if (article === feature) card.className = "feature";
-    const url = `./article.html?${new URLSearchParams({ id: article.ID })}`;
+    const url = staticArticleUrl(article.ID) || `./article.html?${new URLSearchParams({ id: article.ID })}`;
 
     const photo = createPhoto(article, "story-image");
     if (photo) {
@@ -97,13 +106,20 @@ function showArticleList(articles, list) {
 function showArticle(articles) {
   const id = new URLSearchParams(window.location.search).get("id");
   const article = articles.find(row => row.ID === id);
-  if (!article) return "This article is unavailable.";
+  if (!article) {
+    const robots = document.createElement("meta");
+    robots.name = "robots";
+    robots.content = "noindex";
+    document.head.append(robots);
+    return "This article is unavailable.";
+  }
 
   document.title = `${article.Headline} | Beyond Westminster`;
 
   // Add article-specific metadata once the published feed has loaded.
-  const canonical = new URL("/article.html", window.location.origin);
-  canonical.searchParams.set("id", article.ID);
+  const staticUrl = staticArticleUrl(article.ID);
+  const canonical = new URL(staticUrl || "/article.html", "https://beyondwestminster.uk");
+  if (!staticUrl) canonical.searchParams.set("id", article.ID);
   const canonicalLink = document.querySelector('link[rel="canonical"]') || document.createElement("link");
   canonicalLink.rel = "canonical";
   canonicalLink.href = canonical.href;
@@ -165,7 +181,10 @@ async function start() {
       : showArticle(articles);
   } catch (error) {
     console.error("Beyond Westminster:", error);
-    status.textContent = "Articles couldn’t be loaded. Please try again later.";
+    const cached = document.getElementById("article-list");
+    status.textContent = cached?.children.length
+      ? "Showing the last published articles. Live updates are temporarily unavailable."
+      : "Articles couldn’t be loaded. Please try again later.";
   } finally {
     if (document.getElementById("article-detail")) {
       document.dispatchEvent(new Event("bw:article-ready"));

@@ -29,6 +29,10 @@
     } catch (_) { /* Respect the choice for this page even without storage. */ }
   }
 
+  function articlePath(path) {
+    return path === "/article.html" || /^\/articles\/\d{1,10}(?:\.\d{1,20})?\.html$/.test(path);
+  }
+
   function safeLocation() {
     const url = new URL(location.href);
     const articleId = url.pathname === "/article.html" ? url.searchParams.get("id") : null;
@@ -58,11 +62,12 @@
       "/article.html": "article",
       "/newsletter.html": "newsletter"
     };
+    const placement = articlePath(url.pathname) ? "article" : placements[url.pathname];
     try {
-      if (placements[url.pathname] &&
+      if (placement &&
           document.querySelector('[data-sender-form-id="1d352cd128602b11QzY"]')) {
         sessionStorage.setItem(SIGNUP_KEY, JSON.stringify({
-          placement: placements[url.pathname],
+          placement,
           time: Date.now()
         }));
         return;
@@ -81,7 +86,7 @@
         const host = referrer.hostname;
         const sender = host === "sender.net" || host.endsWith(".sender.net");
         if (referrer.origin !== url.origin && !sender) return;
-        if (referrer.origin === url.origin && !placements[referrer.pathname]) return;
+        if (referrer.origin === url.origin && !placements[referrer.pathname] && !articlePath(referrer.pathname)) return;
       }
       gtag("event", "newsletter_signup", {
         send_to: ID,
