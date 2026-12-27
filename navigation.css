@@ -62,3 +62,44 @@ html { scroll-padding-top: 7.5rem; }
   .bw-masthead .wordmark { font-size: 1.4rem; }
   .bw-directory summary { font-size: .8rem; gap: .3rem; }
 }
+
+
+/* Editorial homepage refinement: scoped to the homepage, not article archive. */
+.front-page:has([data-home]) { padding-bottom: 1rem; }
+.front-page:has([data-home]) > .section-heading { margin-top: 2rem; padding-bottom: .65rem; border-bottom: 1px solid var(--rule); }
+[data-home] .feature { padding-top: 1.25rem; padding-bottom: 1.75rem; }
+[data-home] .feature > a { width: 100%; }
+[data-home] .feature .story-image { margin-bottom: 1.25rem; }
+[data-home] article:not(.feature) { padding-block: 1.35rem; }
+[data-home] article:not(.feature) h2 { line-height: 1.18; }
+.front-page:has([data-home]) .more { margin-block: 1.5rem 0; }
+.front-page .bw-voices { margin-block: 2.75rem 2rem; padding-top: 1.25rem; border-color: var(--rule); }
+.front-page .bw-voices-founder { padding: clamp(1.25rem,3vw,2rem); }
+.front-page .bw-voices-grid { gap: 1rem; margin-top: 1rem; }
+.front-page .bw-voice { border: 0; background: #f4f1ed; padding: 1.25rem; }
+.front-page .bw-voice figcaption { border-color: var(--rule); }
+.front-page > .opp-news { margin-top: 2rem; padding: 1.4rem; background: #f1eae8; border: 0; border-left: 3px solid var(--accent); }
+.front-page > .bw-instagram { padding-block: 1.25rem; border-bottom: 0; }
+.front-page .bw-embed-notice { padding: 0; max-width: 52rem; }
+.front-page .bw-embed-notice h2 { color: var(--accent); font: 700 .85rem/1.4 var(--sans); letter-spacing: .09em; text-transform: uppercase; }
+.front-page > .newsletter-signup { margin-block: 1.5rem 0; padding: 0; border: 0; }
+.front-page > .newsletter-signup .bw-newsletter { max-width: none; background: #f1eae8; border: 0; border-top: 3px solid var(--accent); padding: clamp(1.25rem,4vw,2.5rem); }
+.front-page > .newsletter-signup .bw-newsletter-form { max-width: 44rem; }
+.front-page > .newsletter-signup .bw-newsletter-privacy { max-width: 70ch; }
+@media(max-width:599px) { .front-page .bw-voices { margin-top: 2rem; } .front-page .bw-voice { padding: 1rem; } }
+
+/* Shared tactile controls. Transform does not reflow surrounding content. */
+:is(button, .more, .opp-primary, .opp-secondary, .bw-masthead-action, .bw-directory summary) {
+  transition: transform 180ms cubic-bezier(.2,.8,.3,1.35), background-color 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+.bw-masthead-action { display: inline-block; }
+@media (hover:hover) and (pointer:fine) {
+  :is(button:not(:disabled), .more, .opp-primary:not(:disabled), .opp-secondary, .bw-masthead-action, .bw-directory summary):not([aria-disabled="true"]):hover { transform: scale(1.025); }
+  :is(.more,.opp-primary,.bw-newsletter-form button):not(:disabled):hover { background: #68203a; border-color: #68203a; color: white; filter: none; }
+  :is(.cookie-settings,.opp-filters button,.bw-directory summary,.bw-masthead-action):not(:disabled):hover { color: var(--accent); }
+}
+:is(button:not(:disabled), .more, .opp-primary:not(:disabled), .opp-secondary, .bw-masthead-action, .bw-directory summary):not([aria-disabled="true"]):active { transform: scale(.96); transition-duration: 70ms; }
+:is(button, .more, .opp-primary, .opp-secondary, .bw-masthead-action, .bw-directory summary):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media(prefers-reduced-motion:reduce) {
+  :is(button, .more, .opp-primary, .opp-secondary, .bw-masthead-action, .bw-directory summary) { transition: none !important; transform: none !important; }
+}
