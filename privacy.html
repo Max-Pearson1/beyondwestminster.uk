@@ -8,6 +8,7 @@
   <link rel="canonical" href="https://beyondwestminster.uk/privacy.html">
   <link rel="stylesheet" href="./style.css?v=20261226-1">
   <script defer src="./analytics.js?v=20261225-2"></script>
+  <script defer src="./embeds.js?v=20261227-1"></script>
 </head>
 <body>
   <header class="site-header">
@@ -59,7 +60,28 @@
 
     <h2>Third-party services and international processing</h2>
     <p>We use Google Forms, Sheets, Drive and Apps Script to manage information and website functions; Google Analytics for optional audience measurement; GitHub for website hosting and publication; Sender for newsletter subscriptions and distribution; and SnapWidget and Instagram for social content. We also use jsDelivr to deliver website code. Our email and domain services support communication and website delivery. Access to non-public records is intended to be limited to team members who need it for their duties.</p>
-    <p>Sender and SnapWidget load separately from the Google Analytics preference and may process browser or device information and use their own cookies or similar technologies. The Google Analytics preference does not control those services. Some links or embedded features may take you to third-party websites.</p>
+    <p>The Sender newsletter form and SnapWidget Instagram feed are optional and remain blocked unless you actively allow the relevant service. Loading them connects your browser to that provider, which may process browser or device information and use its own cookies or similar technologies. Choices are separate from Google Analytics. We remember your preferences in your current browser tab for up to 24 hours. You can change them below or use the withdrawal control beside a loaded embed; the website stops loading that service, and may reload the page to unload its scripts. This does not automatically delete cookies previously set by the provider on its own domain. You can also clear those through your browser settings. If you prefer not to load the Sender form, you can request a newsletter subscription by email. Some links or embedded features may take you to third-party websites.</p>
+    <h2 id="embedded-content">Embedded content settings</h2>
+    <p>Choose whether to load each service in this browsing tab. Both are blocked by default. Your newsletter and Instagram choices do not affect access to articles or your analytics preference.</p>
+    <div class="bw-embed-preferences">
+      <div data-bw-pref="sender">
+        <h3>Sender newsletter form</h3>
+        <p>Loads the third-party sign-up form and connects to Sender. <span data-bw-pref-state aria-live="polite">Blocked</span>.</p>
+        <div class="bw-embed-pref-actions">
+          <button class="bw-embed-button" type="button" data-bw-allow="sender" hidden>Allow Sender</button>
+          <button class="bw-embed-button" type="button" data-bw-block="sender" hidden>Block Sender</button>
+        </div>
+      </div>
+      <div data-bw-pref="instagram">
+        <h3>Instagram via SnapWidget</h3>
+        <p>Loads the third-party Instagram feed. <span data-bw-pref-state aria-live="polite">Blocked</span>.</p>
+        <div class="bw-embed-pref-actions">
+          <button class="bw-embed-button" type="button" data-bw-allow="instagram" hidden>Allow SnapWidget</button>
+          <button class="bw-embed-button" type="button" data-bw-block="instagram" hidden>Block SnapWidget</button>
+        </div>
+      </div>
+    </div>
+    <h2>International processing</h2>
     <p>These providers may process information outside the UK. Sender describes European hosting and its international transfer arrangements; Google and GitHub describe transfer safeguards, including applicable adequacy arrangements and contractual clauses. You can read more in the providers' notices below and contact us for information on the safeguards applicable to BW's use of these services.</p>
     <ul>
       <li><a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google privacy policy</a> and <a href="https://business.safety.google/adsdatatransfers/" rel="noopener noreferrer">Google analytics transfer information</a></li>
