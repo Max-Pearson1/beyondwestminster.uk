@@ -70,16 +70,20 @@
   function options(select, values) {
     for (const value of [...new Set(values)].sort()) { const opt = node("option",value); opt.value=value; select.append(opt); }
   }
-  for (const control of [search,category,locationFilter,deadline]) control.addEventListener(control === search ? "input" : "change",render);
-  document.querySelector("#opp-clear").addEventListener("click",() => { search.value=category.value=locationFilter.value=deadline.value=""; render(); });
-  async function load() {
-    try {
+  window.bwPublishedOpportunities = async () => {
       const response = await fetch(FEED,{cache:"no-store",credentials:"omit"});
       if (!response.ok) throw new Error("Feed unavailable");
       const parsed = Papa.parse(await response.text(),{header:true,skipEmptyLines:"greedy",transformHeader:h=>h.trim()});
       if (parsed.errors.length || !fields.every(field=>parsed.meta.fields.includes(field))) throw new Error("Invalid feed");
       const seen = new Set();
-      listings = parsed.data.map(r=>valid(r,today())).filter(r=>r && !seen.has(r.ID) && seen.add(r.ID)).sort((a,b)=>(a.Deadline==="Rolling"?"9999-12-31":a.Deadline).localeCompare(b.Deadline==="Rolling"?"9999-12-31":b.Deadline)||a.Title.localeCompare(b.Title));
+      return parsed.data.map(r=>valid(r,today())).filter(r=>r && !seen.has(r.ID) && seen.add(r.ID)).sort((a,b)=>(a.Deadline==="Rolling"?"9999-12-31":a.Deadline).localeCompare(b.Deadline==="Rolling"?"9999-12-31":b.Deadline)||a.Title.localeCompare(b.Title));
+  };
+  if (!list || !status || !search || !category || !locationFilter || !deadline) return;
+  for (const control of [search,category,locationFilter,deadline]) control.addEventListener(control === search ? "input" : "change",render);
+  document.querySelector("#opp-clear").addEventListener("click",() => { search.value=category.value=locationFilter.value=deadline.value=""; render(); });
+  async function load() {
+    try {
+      listings = await window.bwPublishedOpportunities();
       options(category,listings.map(r=>r.Category));
       options(locationFilter,listings.map(r=>r.Location));
       render();
