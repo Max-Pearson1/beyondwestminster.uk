@@ -118,7 +118,6 @@ def render_detail(site, template, article):
                     '  <meta property="og:site_name" content="Beyond Westminster">\n'
                     '  <meta name="twitter:card" content="summary">')
     text = replace_once(template, old_metadata, metadata)
-    text = replace_once(text, '  <script defer src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>\n', "")
     text = replace_once(text, '  <script defer src="./articles.js"></script>\n', "")
     text = replace_once(text, '<p id="status" role="status">Loading article…</p>', "")
     text = replace_once(text, '<article id="article-detail" hidden>', '<article id="article-detail">')
