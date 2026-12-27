@@ -10,7 +10,7 @@ from pathlib import Path
 TEMPLATES = Path(__file__).resolve().parent
 HEADER = (TEMPLATES / "site-header.inc").read_text(encoding="utf-8").strip()
 FOOTER = (TEMPLATES / "site-footer.inc").read_text(encoding="utf-8").strip()
-ASSETS = '  <link rel="stylesheet" href="/navigation.css?v=5">\n  <script defer src="/navigation.js?v=3"></script>\n'
+ASSETS = '  <link rel="stylesheet" href="/navigation.css?v=6">\n  <script defer src="/navigation.js?v=3"></script>\n'
 HEADER_RE = re.compile(r'<header class="site-header(?: [^"]*)?">[\s\S]*?</header>')
 FOOTER_RE = re.compile(r'<footer class="site-footer(?: [^"]*)?">[\s\S]*?</footer>')
 ASSETS_RE = re.compile(r'  <link rel="stylesheet" href="/navigation\.css\?v=[^"]+">\n  <script defer src="/navigation\.js\?v=[^"]+"></script>\n')
