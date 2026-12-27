@@ -400,7 +400,7 @@ body { padding-bottom: var(--bw-banner-height, 0px); }
 .bw-voice-portrait { display: grid; place-items: center; position: relative; overflow: hidden; flex: none; width: 3.2rem; aspect-ratio: 1; border-radius: 50%; background: #e4d5d8; color: var(--accent); font: 700 .85rem/1 var(--sans); }
 .bw-voice-portrait::after { content: ""; position: absolute; inset: 0; background-position: center; background-repeat: no-repeat; background-size: cover; }
 .bw-voices-founder .bw-voice-portrait { width: 100%; font-size: 1.8rem; }
-.bw-voice-miran::after { background-image: url("./images/testimonial-miran.webp?v=20261227-2"); background-size: 112%; }
+.bw-voice-miran::after { background-image: url("./images/testimonial-mirian.webp.jpg?v=20261227-4"); background-size: cover; }
 .bw-voice-violetta::after { background-image: url("./images/testimonial-violetta.webp"); }
 .bw-voice-talha::after { background-image: url("./images/testimonial-talha.webp"); }
 @media (max-width: 760px) { .bw-voices-grid { grid-template-columns: 1fr; gap: .75rem; } }
