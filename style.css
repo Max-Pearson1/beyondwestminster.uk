@@ -410,3 +410,5 @@ body { padding-bottom: var(--bw-banner-height, 0px); }
 .bw-voice-person strong, .bw-voice-role { display: block; }
 .bw-voice-role { color: var(--muted); font-size: .8rem; font-weight: 400; margin-top: .15rem; }
 .bw-voice-louie::after { background-image: url("./images/testimonial-louie.webp"); }
+
+.bw-voice-maria::after { background-image: url("./images/testimonial-maria.webp"); }
