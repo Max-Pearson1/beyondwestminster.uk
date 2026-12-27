@@ -3,8 +3,6 @@
   "use strict";
   const ID = "G-8BV3QJB8L0";
   const KEY = "bw.analytics-consent.v1";
-  const SIGNUP_KEY = "bw.newsletter-origin.v1";
-  const SIGNUP_WINDOW = 2 * 60 * 60 * 1000;
   const MAX_AGE = 180 * 24 * 60 * 60 * 1000;
   const banner = document.getElementById("bw-cookie-banner");
   const settings = document.getElementById("bw-cookie-settings");
@@ -50,51 +48,6 @@
       if (!["http:", "https:"].includes(url.protocol)) return "";
       return url.origin + "/";
     } catch (_) { return ""; }
-  }
-
-  // Sender redirects here only after a successful form submission. Count at most
-  // once per consenting form visit, with no subscriber name, email or ID.
-  function newsletterConversion(gtag, pageLocation, pageReferrer) {
-    const url = new URL(location.href);
-    const placements = {
-      "/": "home",
-      "/index.html": "home",
-      "/article.html": "article",
-      "/newsletter.html": "newsletter"
-    };
-    const placement = articlePath(url.pathname) ? "article" : placements[url.pathname];
-    try {
-      if (placement &&
-          document.querySelector('[data-bw-embed="sender"][data-bw-embed-loaded="true"]')) {
-        sessionStorage.setItem(SIGNUP_KEY, JSON.stringify({
-          placement,
-          time: Date.now()
-        }));
-        return;
-      }
-      if (url.pathname !== "/newsletter-thanks.html" ||
-          url.searchParams.get("source") !== "sender") return;
-      const origin = JSON.parse(sessionStorage.getItem(SIGNUP_KEY));
-      sessionStorage.removeItem(SIGNUP_KEY);
-      if (!origin || !Object.values(placements).includes(origin.placement) ||
-          !Number.isFinite(origin.time) || Date.now() < origin.time ||
-          Date.now() - origin.time > SIGNUP_WINDOW) return;
-      // Referrer checks reject a direct visit when a browser supplies a referrer
-      // from an unrelated site; session storage guards against refreshes.
-      if (document.referrer) {
-        const referrer = new URL(document.referrer);
-        const host = referrer.hostname;
-        const sender = host === "sender.net" || host.endsWith(".sender.net");
-        if (referrer.origin !== url.origin && !sender) return;
-        if (referrer.origin === url.origin && !placements[referrer.pathname] && !articlePath(referrer.pathname)) return;
-      }
-      gtag("event", "newsletter_signup", {
-        send_to: ID,
-        form_placement: origin.placement,
-        page_location: pageLocation,
-        page_referrer: pageReferrer
-      });
-    } catch (_) { /* Unavailable storage: fail closed, never affect sign-up. */ }
   }
 
   function startAnalytics() {
@@ -147,12 +100,12 @@
     } else {
       pageView();
     }
-    newsletterConversion(gtag, pageLocation, pageReferrer);
-    document.addEventListener("bw:newsletter-form-ready", () => {
-      if (!window["ga-disable-" + ID]) newsletterConversion(gtag, pageLocation, pageReferrer);
-    });
-    document.addEventListener("bw:newsletter-form-blocked", () => {
-      try { sessionStorage.removeItem(SIGNUP_KEY); } catch (_) { /* Storage unavailable. */ }
+    let newsletterRequestCounted = false;
+    document.addEventListener("bw:newsletter-request", event => {
+      const placement = event.detail?.placement;
+      if (newsletterRequestCounted || window["ga-disable-" + ID] || !["home", "article", "newsletter"].includes(placement)) return;
+      newsletterRequestCounted = true;
+      gtag("event", "newsletter_signup_request", {send_to: ID, form_placement: placement, page_location: pageLocation, page_referrer: pageReferrer});
     });
     const script = document.createElement("script");
     script.async = true;
@@ -174,7 +127,6 @@
   function stopAnalytics() {
     window["ga-disable-" + ID] = true;
     clearAnalyticsCookies();
-    try { sessionStorage.removeItem(SIGNUP_KEY); } catch (_) { /* Storage unavailable. */ }
   }
 
   function updateSpace() {
