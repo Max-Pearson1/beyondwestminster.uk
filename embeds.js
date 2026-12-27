@@ -2,7 +2,6 @@
 (() => {
   "use strict";
   const services = {
-    sender: { label: "Sender", url: "https://cdn.sender.net/accounts_resources/universal.js" },
     instagram: { label: "SnapWidget", url: "https://snapwidget.com/js/snapwidget-embed.js" }
   };
   const keys = kind => "bw.embed-" + kind + ".v1";
@@ -45,7 +44,6 @@
   function stop(kind) {
     const record = active.get(kind);
     if (!record) return;
-    if (kind === "sender") document.dispatchEvent(new Event("bw:newsletter-form-blocked"));
     record.script.remove();
     record.host.querySelector("[data-bw-embed-mount]").replaceChildren();
     // Removing a script element cannot stop code already executed; reload without it.
@@ -60,24 +58,8 @@
     const controls = host.querySelector("[data-bw-embed-controls]");
     const status = host.querySelector("[data-bw-embed-status]");
     const widget = document.createElement("div");
-    if (kind === "sender") {
-      widget.className = "sender-form-field";
-      widget.dataset.senderFormId = "1d352cd128602b11QzY";
-      widget.style.textAlign = "left";
-      window.Sender = "sender";
-      window.sender = window.sender || function () {
-        (window.sender.q = window.sender.q || []).push(arguments);
-      };
-      window.sender.l = Date.now();
-      window.sender.on = function (event, callback) {
-        window.sender.listeners = window.sender.listeners || {};
-        (window.sender.listeners[event] = window.sender.listeners[event] || []).push(callback);
-      };
-      window.sender("e2d3b3b53b0156");
-    } else {
-      widget.className = "snapwidget-embed bw-instagram-widget";
-      widget.dataset.widgetId = "60a56973-1112-4169-993c-af18397cd2e8";
-    }
+    widget.className = "snapwidget-embed bw-instagram-widget";
+    widget.dataset.widgetId = "60a56973-1112-4169-993c-af18397cd2e8";
     mount.replaceChildren(widget);
     notice.hidden = true;
     mount.hidden = false;
@@ -92,7 +74,6 @@
       if (!choice(kind)) { stop(kind); return; }
       host.dataset.bwEmbedLoaded = "true";
       status.hidden = true;
-      if (kind === "sender") document.dispatchEvent(new Event("bw:newsletter-form-ready"));
     };
     script.onerror = () => {
       script.remove();
@@ -102,7 +83,6 @@
       mount.replaceChildren();
       mount.hidden = true;
       notice.hidden = false;
-      status.textContent = services[kind].label + " could not load. You can try again or use the subscription email link.";
       if (kind === "instagram") status.textContent = "Instagram content could not load. You can try again.";
     };
     document.head.appendChild(script);
