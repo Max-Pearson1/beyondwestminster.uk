@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="./style.css?v=20261227-newsletter">
   <script defer src="./analytics.js?v=20261227-newsletter"></script>
   <script defer src="./embeds.js?v=20261227-2"></script>
-  <script defer src="./newsletter.js?v=20261227-1"></script>
+  <script defer src="./newsletter.js?v=20261227-2"></script>
 </head>
 <body>
   <header class="site-header">
@@ -47,6 +47,23 @@
           <p class="bw-newsletter-status" role="status" aria-live="polite">Sign-up is unavailable at the moment.</p>
         </form>
         <p class="bw-newsletter-privacy">Read our <a href="./privacy.html">privacy notice</a> to learn how we use your information. <a href="mailto:admin@beyondwestminster.uk?subject=BW%20Briefing%20subscription%20request">Contact us</a> if you need help subscribing.</p>
+      </div>
+    </section>
+    <section class="newsletter-signup" id="manage-subscription" aria-label="Manage your subscription">
+      <div class="bw-newsletter">
+        <h2>Manage your subscription</h2>
+        <p>To stop receiving the BW Briefing, use the unsubscribe link at the bottom of any newsletter. You can also request removal using this form.</p>
+        <form class="bw-newsletter-form" data-unsubscribe-form>
+          <fieldset disabled>
+            <div class="bw-newsletter-fields">
+              <label>Email address <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+            </div>
+            <div class="bw-newsletter-honeypot" aria-hidden="true"><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+            <button type="submit" style="margin-top:1rem">Request unsubscribe</button>
+          </fieldset>
+          <p class="bw-newsletter-status" role="status" aria-live="polite">Use the unsubscribe link in a newsletter, or contact us.</p>
+        </form>
+        <p class="bw-newsletter-privacy">We'll send a verification email to prevent someone else from unsubscribing you. <a href="mailto:admin@beyondwestminster.uk?subject=BW%20Briefing%20unsubscribe">Contact us</a> if you need help.</p>
       </div>
     </section>
   </main>
