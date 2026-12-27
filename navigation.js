@@ -79,7 +79,29 @@
     const copy=document.createElement('button'); copy.type='button'; copy.className='opp-secondary'; copy.textContent='Copy link';
     const status=document.createElement('span'); status.setAttribute('role','status'); status.className='bw-share-status';
     copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(url); status.textContent='Link copied';}catch{status.textContent='Copy this link: '+url;}});
-    share.append(copy,status); article.append(share);
+    share.append(copy,status); time.after(share);
+    const sidebar=document.createElement('aside'); sidebar.className='bw-article-sidebar'; sidebar.setAttribute('aria-label','Explore Beyond Westminster');
+    const related=document.createElement('section'); related.className='bw-related';
+    const heading=document.createElement('h2'); heading.textContent='Read next'; related.append(heading);
+    const archive=document.createElement('a'); archive.href='/articles.html'; archive.textContent='Explore all articles →'; related.append(archive);
+    const opp=document.createElement('section'); opp.className='bw-sidebar-opportunities';
+    const oh=document.createElement('h2'); oh.textContent='Opportunities'; opp.append(oh);
+    const all=document.createElement('a'); all.href='/opportunities.html'; all.textContent='View all opportunities →'; opp.append(all);
+    const newsletter=document.createElement('section'); newsletter.className='bw-sidebar-newsletter';
+    const nh=document.createElement('h2'); nh.textContent='The BW Briefing';
+    const np=document.createElement('p'); np.textContent='Independent political journalism, straight to your inbox.';
+    const na=document.createElement('a'); na.href='/newsletter.html'; na.className='opp-primary'; na.textContent='Subscribe';
+    newsletter.append(nh,np,na); sidebar.append(related,opp,newsletter);
+    article.after(sidebar); article.closest('main').classList.add('bw-article-layout');
+    if (window.bwPublishedOpportunities) window.bwPublishedOpportunities().then(rows=>{
+      for(const row of rows.slice(0,3)){
+        const item=document.createElement('div'); item.className='bw-sidebar-item';
+        const tag=document.createElement('small'); tag.textContent=row.Category;
+        const link=document.createElement('a'); link.href='/opportunities.html'; link.textContent=row.Title;
+        const meta=document.createElement('p'); meta.textContent=row.Organisation+' · '+(row.Deadline==='Rolling'?'Ongoing':new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(row.Deadline)));
+        item.append(tag,link,meta); opp.insertBefore(item,all);
+      }
+    }).catch(()=>{});
     update();
     // Use the existing public article archive; no additional external feed or private data.
     fetch('/articles.html').then(r=>{if(!r.ok)throw Error('Archive unavailable');return r.text();}).then(html=>{
@@ -90,14 +112,14 @@
         const a=card.querySelector('h2 a'); if(!a)return null;
         const link=new URL(a.getAttribute('href'),location.origin);
         if(link.origin!==location.origin||!/^\/articles\/\d+(?:\.\d+)?\.html$/.test(link.pathname)||link.pathname===current.pathname||link.pathname==='/articles/'+new URLSearchParams(location.search).get('id')+'.html')return null;
-        return {link:link.href,title:a.textContent,credit:card.querySelector('p')?.textContent||''};
+        return {link:link.href,title:a.textContent,credit:card.querySelector('p')?.textContent||'',image:card.querySelector('img')?.getAttribute('src')};
       }).filter(Boolean);
       candidates.sort((a,b)=>Number(b.credit.split(' · ')[0].trim().toLowerCase()===section)-Number(a.credit.split(' · ')[0].trim().toLowerCase()===section));
-      if(!candidates.length)return;
-      const related=document.createElement('section'); related.className='bw-related';
-      const h=document.createElement('h2'); h.textContent='Read next'; related.append(h);
-      for(const item of candidates.slice(0,3)){const a=document.createElement('a');a.href=item.link;a.textContent=item.title;related.append(a);}
-      article.after(related);
+      for(const item of candidates.slice(0,3)){
+        const link=document.createElement('a'); link.className='bw-sidebar-story'; link.href=item.link;
+        if(item.image){const src=new URL(item.image,location.origin); if(src.origin===location.origin){const img=document.createElement('img'); img.src=src.href; img.alt=''; img.loading='lazy'; link.append(img);}}
+        const title=document.createElement('span'); title.textContent=item.title; link.append(title); related.insertBefore(link,archive);
+      }
     }).catch(()=>{});
   }
   document.addEventListener('bw:article-ready',init);
