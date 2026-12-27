@@ -6,9 +6,9 @@
   <title>Privacy &amp; cookies | Beyond Westminster</title>
   <meta name="description" content="How Beyond Westminster collects, uses and retains personal information, and how to manage your privacy and cookie choices.">
   <link rel="canonical" href="https://beyondwestminster.uk/privacy.html">
-  <link rel="stylesheet" href="./style.css?v=20261226-1">
-  <script defer src="./analytics.js?v=20261225-2"></script>
-  <script defer src="./embeds.js?v=20261227-1"></script>
+  <link rel="stylesheet" href="./style.css?v=20261227-newsletter">
+  <script defer src="./analytics.js?v=20261227-newsletter"></script>
+  <script defer src="./embeds.js?v=20261227-2"></script>
 </head>
 <body>
   <header class="site-header">
@@ -37,7 +37,7 @@
     <p>Unsuccessful or withdrawn applications are normally kept for six months after the decision. Contributor administration records are normally kept while you are active and for twelve months afterwards. Team publicity, including names or photographs, is reviewed when a team member leaves or when a concern is raised. We will ask for appropriate permission for publicity and consider the needs and safety of younger contributors.</p>
 
     <h2>Newsletter subscriptions</h2>
-    <p>When you choose to subscribe to the BW Briefing, we use your email address and any other information you provide through the sign-up form to manage your subscription and send the newsletter. Our basis for sending subscribed newsletters is consent. We ask you to confirm your subscription through the sign-up form and a confirmation email (double opt-in). We currently use Sender to provide the sign-up form and distribute emails. Sender may process technical information, consent records and delivery or subscription status information associated with the service. We currently do not enable individual open and click tracking for newsletter campaigns. If you follow a newsletter link to BW's website, optional website analytics operate only with your website consent.</p>
+    <p>When you choose to subscribe to the BW Briefing, we use your email address and any other information you provide through the sign-up form to manage your subscription and send the newsletter. Our basis for sending subscribed newsletters is consent. We ask you to confirm your subscription through the sign-up form and a confirmation email (double opt-in). Our website's own sign-up form submits your email address, optional first name, consent record and form location to a restricted Google Sheet using Apps Script. We send a confirmation email and transfer confirmed subscription details to Sender for newsletter distribution. Sender may process technical information and delivery or subscription status information associated with the service. We currently do not enable individual open and click tracking for newsletter campaigns. If you follow a newsletter link to BW's website, optional website analytics operate only with your website consent.</p>
     <p>You can unsubscribe at any time using the link in a newsletter or by contacting us. We keep subscription information until you unsubscribe or we review an inactive subscription. We may keep a minimal record of an opt-out to prevent accidentally emailing you again. Newsletter subscriptions and optional website analytics are separate choices.</p>
 
     <h2>Opportunities directory</h2>
@@ -54,24 +54,16 @@
 
     <h2>Website operation and optional analytics</h2>
     <p>Our website uses GitHub Pages, public Google Sheets feeds and supporting services to deliver pages and resources. These services may process technical information, such as your IP address, browser and request details, for website delivery, reliability and security. Our legitimate interests are to operate a secure, functional website.</p>
-    <p>With your consent, we use Google Analytics 4 to understand our readership and improve the website. It measures visits, article readership, approximate location, device types, traffic sources, successful newsletter form submissions and clicks to opportunity providers (listing ID and category). For consenting visitors, we temporarily store the location of the signup form in browser session storage to count the submission once. Newsletter names and email addresses are not sent to Google Analytics. We may use aggregate readership statistics when discussing sponsorship opportunities; we do not use this integration for personalised advertising.</p>
+    <p>With your consent, we use Google Analytics 4 to understand our readership and improve the website. It measures visits, article readership, approximate location, device types, traffic sources, newsletter sign-up requests and clicks to opportunity providers (listing ID and category). For consenting visitors, we count the location of the signup form once per page when a request is acknowledged; this is not a confirmed subscription. Newsletter names and email addresses are not sent to Google Analytics. We may use aggregate readership statistics when discussing sponsorship opportunities; we do not use this integration for personalised advertising.</p>
     <p>Google processes technical information and pseudonymous cookie identifiers when analytics is enabled. Google Analytics cookies (<code>_ga</code> and <code>_ga_8BV3QJB8L0</code>) are configured to expire after 180 days, subject to browser settings. Google Signals and advertising personalisation are disabled in the website tag. The cookie lifetime is separate from analytics record retention. Our Google Analytics property is configured to retain user-level and event-level data for two months, without resetting user retention when a visitor returns. Standard aggregated reports are not affected by these retention controls.</p>
     <p>You can accept or decline optional analytics without affecting access to the website. Your choice is stored locally in your browser for up to 180 days. Use the Cookie settings button in the footer to change or withdraw consent at any time. Withdrawal stops our analytics tag and removes its identifiable analytics cookies on this site; it does not automatically erase previously collected data.</p>
 
     <h2>Third-party services and international processing</h2>
     <p>We use Google Forms, Sheets, Drive and Apps Script to manage information and website functions; Google Analytics for optional audience measurement; GitHub for website hosting and publication; Sender for newsletter subscriptions and distribution; and SnapWidget and Instagram for social content. We also use jsDelivr to deliver website code. Our email and domain services support communication and website delivery. Access to non-public records is intended to be limited to team members who need it for their duties.</p>
-    <p>The Sender newsletter form and SnapWidget Instagram feed are optional and remain blocked unless you actively allow the relevant service. Loading them connects your browser to that provider, which may process browser or device information and use its own cookies or similar technologies. Choices are separate from Google Analytics. We remember your preferences in your current browser tab for up to 24 hours. You can change them below or use the withdrawal control beside a loaded embed; the website stops loading that service, and may reload the page to unload its scripts. This does not automatically delete cookies previously set by the provider on its own domain. You can also clear those through your browser settings. If you prefer not to load the Sender form, you can request a newsletter subscription by email. Some links or embedded features may take you to third-party websites.</p>
+    <p>The optional SnapWidget Instagram feed remains blocked unless you actively allow it. Loading it connects your browser to that provider, which may process browser or device information and use its own cookies or similar technologies. This choice is separate from Google Analytics and is remembered in your current browser tab for up to 24 hours. You can change it below or use the withdrawal control beside the loaded embed; the website may reload to unload its scripts. This does not automatically delete cookies previously set on the provider's own domain. You can clear those through your browser settings. The newsletter sign-up does not load Sender in your browser. Some links or embedded features may take you to third-party websites.</p>
     <h2 id="embedded-content">Embedded content settings</h2>
-    <p>Choose whether to load each service in this browsing tab. Both are blocked by default. Your newsletter and Instagram choices do not affect access to articles or your analytics preference.</p>
+    <p>Choose whether to load the Instagram feed in this browsing tab. It is blocked by default and does not affect access to articles, newsletter sign-up or your analytics preference.</p>
     <div class="bw-embed-preferences">
-      <div data-bw-pref="sender">
-        <h3>Sender newsletter form</h3>
-        <p>Loads the third-party sign-up form and connects to Sender. <span data-bw-pref-state aria-live="polite">Blocked</span>.</p>
-        <div class="bw-embed-pref-actions">
-          <button class="bw-embed-button" type="button" data-bw-allow="sender" hidden>Allow Sender</button>
-          <button class="bw-embed-button" type="button" data-bw-block="sender" hidden>Block Sender</button>
-        </div>
-      </div>
       <div data-bw-pref="instagram">
         <h3>Instagram via SnapWidget</h3>
         <p>Loads the third-party Instagram feed. <span data-bw-pref-state aria-live="polite">Blocked</span>.</p>
