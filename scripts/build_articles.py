@@ -11,6 +11,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import quote
+from site_navigation import refresh_navigation
 
 ORIGIN = "https://beyondwestminster.uk"
 FEED = "https://docs.google.com/spreadsheets/d/e/2PACX-1vROi4nS8ZTfWyfSAFdyLl3tEDXTuuuJ3gOpSUtfQ3f1VBoJW2tVMVdkiRrBEodab32ijj6ArPav-T23/pub?gid=1740518763&single=true&output=csv"
@@ -179,6 +180,8 @@ def build(site, articles):
         updated = text.replace("analytics.js?v=20261225-2", "analytics.js?v=20261227-newsletter").replace("style.css?v=20261226-1", "style.css?v=20261227-newsletter").replace('src="./articles.js"', 'src="./articles.js?v=20261226-seo"')
         if updated != text:
             path.write_text(updated, encoding="utf-8")
+
+    refresh_navigation(site)
 
 def main():
     parser = argparse.ArgumentParser()

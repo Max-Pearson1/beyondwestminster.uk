@@ -16,16 +16,45 @@
   <script defer src="./analytics.js?v=20261227-newsletter"></script>
   <script defer src="./embeds.js?v=20261227-2"></script>
   <script defer src="./newsletter.js?v=20261227-2"></script>
+  <link rel="stylesheet" href="/navigation.css?v=1">
+  <script defer src="/navigation.js?v=1"></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="wordmark" href="./index.html" aria-label="Beyond Westminster home">
-      Beyond<span>Westminster</span>
-    </a>
-    <nav aria-label="Main navigation">
-      <a href="./articles.html">Articles</a>
-      <a href="./newsletter.html" aria-current="page">Newsletter</a>
-      <a href="./partnerships.html">Work with us</a>
+  <header class="site-header bw-site-header">
+    <div class="bw-masthead">
+      <details class="bw-directory">
+        <summary><span class="bw-menu-icon" aria-hidden="true"></span><span>Menu</span></summary>
+        <nav class="bw-directory-panel" aria-label="Site directory">
+          <div class="bw-directory-group">
+            <h2>Explore</h2>
+            <a href="/">Home</a>
+            <a href="/articles.html">Articles</a>
+            <a href="/opportunities.html">Opportunities</a>
+            <a href="/newsletter.html">Newsletter</a>
+          </div>
+          <div class="bw-directory-group">
+            <h2>Get involved</h2>
+            <a href="/#get-involved-heading">Join the team</a>
+            <a href="/submit-opportunity.html">Submit an opportunity</a>
+            <a href="/partnerships.html">Work with us</a>
+          </div>
+          <div class="bw-directory-group">
+            <h2>Beyond Westminster</h2>
+            <a href="/#voices-heading">Voices of BW</a>
+            <a href="mailto:admin@beyondwestminster.uk">Contact us</a>
+            <a href="/privacy.html">Privacy &amp; cookies</a>
+          </div>
+        </nav>
+      </details>
+      <a class="wordmark" href="/" aria-label="Beyond Westminster home">Beyond<span>Westminster</span></a>
+      <a class="bw-masthead-action" href="/#get-involved-heading">Get involved <span aria-hidden="true">↗</span></a>
+    </div>
+    <nav class="bw-quick-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/articles.html">Articles</a>
+      <a href="/opportunities.html">Opportunities</a>
+      <a href="/newsletter.html">Newsletter</a>
+      <a href="/partnerships.html" class="bw-quick-wide">Work with us</a>
     </nav>
   </header>
   <main class="newsletter-page">
@@ -67,9 +96,32 @@
       </div>
     </section>
   </main>
-  <footer class="site-footer">
-    <a href="./privacy.html">Privacy &amp; cookies</a>
-    <button type="button" id="bw-cookie-settings" class="cookie-settings" aria-controls="bw-cookie-banner" hidden>Cookie settings</button>
+  <footer class="site-footer bw-site-footer">
+    <div class="bw-footer-inner">
+      <div class="bw-footer-brand">
+        <a class="wordmark" href="/" aria-label="Beyond Westminster home">Beyond<span>Westminster</span></a>
+        <p>Independent youth political journalism.</p>
+      </div>
+      <nav class="bw-footer-group" aria-label="Explore">
+        <h2>Explore</h2>
+        <a href="/articles.html">Articles</a>
+        <a href="/opportunities.html">Opportunities</a>
+        <a href="/newsletter.html">Newsletter</a>
+      </nav>
+      <nav class="bw-footer-group" aria-label="Get involved">
+        <h2>Get involved</h2>
+        <a href="/#get-involved-heading">Join the team</a>
+        <a href="/submit-opportunity.html">Submit an opportunity</a>
+        <a href="/partnerships.html">Work with us</a>
+      </nav>
+      <nav class="bw-footer-group" aria-label="Information">
+        <h2>Information</h2>
+        <a href="/#voices-heading">Voices of BW</a>
+        <a href="mailto:admin@beyondwestminster.uk">Contact us</a>
+        <a href="/privacy.html">Privacy &amp; cookies</a>
+        <button type="button" id="bw-cookie-settings" class="cookie-settings" aria-controls="bw-cookie-banner" hidden>Cookie settings</button>
+      </nav>
+    </div>
   </footer>
   <aside id="bw-cookie-banner" class="cookie-banner" aria-labelledby="bw-cookie-title" hidden>
     <div class="cookie-inner">
