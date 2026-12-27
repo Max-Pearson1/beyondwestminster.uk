@@ -157,5 +157,5 @@ body:has(#bw-cookie-banner:not([hidden])) .bw-back-top { display:none; }
  .bw-article-layout > a,.bw-article-layout > #status { grid-column:1/-1; }
  .bw-article-layout > #article-detail { grid-column:1; grid-row:3; }
  .bw-article-layout > .bw-article-sidebar { grid-column:2; grid-row:3 / span 2; border-left:1px solid var(--rule); padding-left:1.5rem; position:sticky; top:8rem; max-height:calc(100vh - 9rem); overflow:auto; }
- .bw-article-layout > .newsletter-signup { grid-column:1; }
+ .bw-article-layout > .newsletter-signup { grid-column:1; grid-row:4; width:100%; min-width:0; margin-inline:0; }
 }
