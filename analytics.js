@@ -65,7 +65,7 @@
     const placement = articlePath(url.pathname) ? "article" : placements[url.pathname];
     try {
       if (placement &&
-          document.querySelector('[data-sender-form-id="1d352cd128602b11QzY"]')) {
+          document.querySelector('[data-bw-embed="sender"][data-bw-embed-loaded="true"]')) {
         sessionStorage.setItem(SIGNUP_KEY, JSON.stringify({
           placement,
           time: Date.now()
@@ -148,6 +148,12 @@
       pageView();
     }
     newsletterConversion(gtag, pageLocation, pageReferrer);
+    document.addEventListener("bw:newsletter-form-ready", () => {
+      if (!window["ga-disable-" + ID]) newsletterConversion(gtag, pageLocation, pageReferrer);
+    });
+    document.addEventListener("bw:newsletter-form-blocked", () => {
+      try { sessionStorage.removeItem(SIGNUP_KEY); } catch (_) { /* Storage unavailable. */ }
+    });
     const script = document.createElement("script");
     script.async = true;
     script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ID);
@@ -203,6 +209,10 @@
     }
   }
 
+  const embedSettings = document.createElement("a");
+  embedSettings.href = "/privacy.html#embedded-content";
+  embedSettings.textContent = "Embedded content settings";
+  settings.after(embedSettings);
   settings.hidden = false;
   settings.setAttribute("aria-expanded", "false");
   settings.addEventListener("click", () => openBanner(true));

@@ -15,25 +15,8 @@
   <link rel="stylesheet" href="./style.css?v=20261226-1">
   <script defer src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <script defer src="./articles.js"></script>
-  <script>
-    (function (s, e, n, d, er) {
-      s['Sender'] = er;
-      s[er] = s[er] || function () {
-        (s[er].q = s[er].q || []).push(arguments)
-      }, s[er].l = 1 * new Date();
-      s[er].on = function(event, callback) {
-        s[er].listeners = s[er].listeners || {};
-        (s[er].listeners[event] = s[er].listeners[event] || []).push(callback);
-      };
-      var a = e.createElement(n),
-          m = e.getElementsByTagName(n)[0];
-      a.async = 1;
-      a.src = d;
-      m.parentNode.insertBefore(a, m)
-    })(window, document, 'script', 'https://cdn.sender.net/accounts_resources/universal.js', 'sender');
-    sender('e2d3b3b53b0156')
-  </script>
   <script defer src="./analytics.js?v=20261225-2"></script>
+  <script defer src="./embeds.js?v=20261227-1"></script>
 </head>
 <body>
   <header class="site-header">
@@ -62,13 +45,33 @@
       </div>
       <a class="opp-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSetFm8CTjP47NF9J9xpmtTnIgz8JSauIBR6PlyXyu45DRkqdg/viewform">Apply to get involved</a>
     </section>
-    <!-- SnapWidget -->
-    <div class="snapwidget-embed" data-widget-id="60a56973-1112-4169-993c-af18397cd2e8"
-         style="width:100%; max-width:100%; aspect-ratio:480/160; padding-bottom:22px; box-sizing:content-box; margin-inline:auto"></div>
-    <script src="https://snapwidget.com/js/snapwidget-embed.js" async></script>
+    <section class="bw-embed bw-instagram" data-bw-embed="instagram" aria-label="Instagram">
+      <div class="bw-embed-notice" data-bw-embed-notice>
+        <h2>From Instagram</h2>
+        <p>Allow SnapWidget to display our Instagram feed. This connects to a third-party service that may use cookies or similar technologies. Your choice is remembered in this tab for up to 24 hours. <a href="./privacy.html#embedded-content">Privacy and settings</a>.</p>
+        <button class="bw-embed-button" type="button" data-bw-allow="instagram" hidden>Allow SnapWidget and load Instagram</button>
+      </div>
+      <div data-bw-embed-mount hidden></div>
+      <div class="bw-embed-controls" data-bw-embed-controls hidden>
+        <button class="cookie-settings" type="button" data-bw-block="instagram">Withdraw SnapWidget permission</button>
+      </div>
+      <p class="bw-embed-status" role="status" data-bw-embed-status hidden></p>
+    </section>
     <section class="newsletter-signup" aria-label="Newsletter sign-up">
-      <div style="text-align: left" class="sender-form-field" data-sender-form-id="1d352cd128602b11QzY"></div>
-      <noscript><p>Please enable JavaScript to access the newsletter sign-up form.</p></noscript>
+      <div class="bw-embed" data-bw-embed="sender">
+        <div class="bw-embed-notice" data-bw-embed-notice>
+          <h2>Join the BW Briefing</h2>
+          <p>To display our sign-up form, allow Sender to connect and use its cookies or similar technologies. Your choice is separate from website analytics and is remembered in this tab for up to 24 hours. <a href="./privacy.html#embedded-content">Privacy and settings</a>.</p>
+          <button class="bw-embed-button" type="button" data-bw-allow="sender" hidden>Allow Sender and load sign-up</button>
+          <p class="bw-embed-alternative">Prefer not to load Sender here? <a href="mailto:admin@beyondwestminster.uk?subject=BW%20Briefing%20subscription%20request">Request a subscription by email</a>.</p>
+        </div>
+        <div data-bw-embed-mount hidden></div>
+        <div class="bw-embed-controls" data-bw-embed-controls hidden>
+          <button class="cookie-settings" type="button" data-bw-block="sender">Withdraw Sender permission</button>
+          <a href="mailto:admin@beyondwestminster.uk?subject=BW%20Briefing%20subscription%20request">Request a subscription by email</a>
+        </div>
+        <p class="bw-embed-status" role="status" data-bw-embed-status hidden></p>
+      </div>
     </section>
   </main>
   <footer class="site-footer">

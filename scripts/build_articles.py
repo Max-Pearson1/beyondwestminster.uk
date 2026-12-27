@@ -176,7 +176,7 @@ def build(site, articles):
     # Invalidate cached scripts on pages that now have prerendered content.
     for path in site.rglob("*.html"):
         text = path.read_text(encoding="utf-8")
-        updated = text.replace("analytics.js?v=20261225-2", "analytics.js?v=20261226-seo").replace('src="./articles.js"', 'src="./articles.js?v=20261226-seo"')
+        updated = text.replace("analytics.js?v=20261225-2", "analytics.js?v=20261227-privacy").replace("style.css?v=20261226-1", "style.css?v=20261227-privacy").replace('src="./articles.js"', 'src="./articles.js?v=20261226-seo"')
         if updated != text:
             path.write_text(updated, encoding="utf-8")
 
