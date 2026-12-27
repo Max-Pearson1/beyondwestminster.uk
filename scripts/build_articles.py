@@ -2,6 +2,7 @@
 """Build crawlable pages from the same public Published CSV the site uses."""
 import argparse
 import csv
+from datetime import date
 import html
 import io
 import json
@@ -77,10 +78,28 @@ def card(site, article, feature=False, eager=False):
     cls = ' class="feature"' if feature else ""
     return f'<article{cls}>{photo_link}<h2><a href="{href}">{esc(article["Headline"])}</a></h2><p>{esc(credit)}</p><p>{esc(article["Summary"])}</p></article>'
 
+def clean_metadata(value, limit):
+    value = " ".join(value.split())
+    if len(value) <= limit:
+        return value
+    return value[:limit-1].rsplit(" ", 1)[0] + "…"
+
+def verified_date(value):
+    # Only explicit ISO dates from the published feed; never infer from IDs.
+    try:
+        return date.fromisoformat(value.strip()).isoformat()
+    except (ValueError, AttributeError):
+        return ""
+
 def render_detail(site, template, article):
     url = ORIGIN + article_path(article)
-    title = article["Headline"] + " | Beyond Westminster"
-    description = " ".join((article["Summary"] or article["Body"]).split())[:200]
+    seo_title = (article.get("SEO Title") or article["Headline"]).strip()
+    title = seo_title + " | Beyond Westminster"
+    description = clean_metadata(article.get("SEO Description") or article["Summary"] or article["Body"], 160)
+    published = verified_date(article.get("Published Date", ""))
+    modified = verified_date(article.get("Modified Date", ""))
+    if not published or (modified and modified < published):
+        modified = ""
     metadata = (
         f'<title>{esc(title)}</title>\n'
         f'  <meta name="description" content="{esc(description)}">\n'
@@ -105,10 +124,21 @@ def render_detail(site, template, article):
         "publisher": {"@type": "Organization", "name": "Beyond Westminster", "url": ORIGIN + "/"}
     }
     if article["Byline"]:
-        byline = article["Byline"]
-        structured["author"] = {"@type": "Organization" if re.search(r"\bteam\b|Beyond Westminster", byline, re.I) else "Person", "name": byline}
+        authors = [name.strip() for name in article["Byline"].split(",") if name.strip()]
+        structured["author"] = [{"@type": "Organization" if re.search(r"\bteam\b|Beyond Westminster", name, re.I) else "Person", "name": name} for name in authors]
+    for key, prop, value in [("datePublished", "article:published_time", published), ("dateModified", "article:modified_time", modified)]:
+        if value:
+            structured[key] = value
+            metadata += f'\n  <meta property="{prop}" content="{value}">'
     if image:
         structured["image"] = [ORIGIN + image]
+    breadcrumbs = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": ORIGIN + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Articles", "item": ORIGIN + "/articles.html"},
+        {"@type": "ListItem", "position": 3, "name": article["Headline"], "item": url}
+    ]}
+    structured = {"@context": "https://schema.org", "@graph": [structured, breadcrumbs]}
+    structured["@graph"][0].pop("@context", None)
     # Escape script delimiters even when the published prose contains markup.
     data = json.dumps(structured, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     metadata += f'\n  <script type="application/ld+json">{data}</script>'
@@ -127,6 +157,11 @@ def render_detail(site, template, article):
             value = "By " + value
         marker = f'<{tag} id="{field}"></{tag}>'
         text = replace_once(text, marker, f'<{tag} id="{field}">{esc(value)}</{tag}>')
+    if published:
+        date_markup = f'<p class="bw-reading-time">Published <time datetime="{published}">{date.fromisoformat(published).strftime("%d %B %Y")}</time>'
+        if modified and modified != published:
+            date_markup += f' · Updated <time datetime="{modified}">{date.fromisoformat(modified).strftime("%d %B %Y")}</time>'
+        text = text.replace('<div id="body">', date_markup + '</p><div id="body">', 1)
     image_markup = photo(site, article, "lead-image", True)
     if image_markup:
         image_markup = image_markup.replace("<img ", '<img id="lead-image" ', 1)
@@ -134,6 +169,7 @@ def render_detail(site, template, article):
             image_markup += f'<small>Image: {esc(article["ImageCredit"])}</small>'
     text = replace_once(text, '<img id="lead-image" class="lead-image" alt="" hidden>', image_markup)
     # The same HTML template is now one directory deeper; preserve all root links.
+    text = replace_once(text, '<a href="./articles.html">← All articles</a>', '<nav aria-label="Breadcrumb" style="grid-column:1/-1"><a href="/">Home</a> / <a href="/articles.html">Articles</a></nav>')
     return text.replace('href="./', 'href="/').replace('src="./', 'src="/')
 
 def write_sitemap(site, articles):
@@ -146,6 +182,10 @@ def write_sitemap(site, articles):
     for article in articles:
         url = ET.SubElement(root, f"{{{NS}}}url")
         ET.SubElement(url, f"{{{NS}}}loc").text = ORIGIN + article_path(article)
+        published = verified_date(article.get("Published Date", ""))
+        modified = verified_date(article.get("Modified Date", ""))
+        if published:
+            ET.SubElement(url, f"{{{NS}}}lastmod").text = max(published, modified)
     ET.register_namespace("", NS)
     ET.indent(root, space="  ")
     ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
