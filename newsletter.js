@@ -39,4 +39,31 @@
       }
     });
   }
+  for (const form of document.querySelectorAll("[data-unsubscribe-form]")) {
+    const fields = form.querySelector("fieldset");
+    const status = form.querySelector("[role=status]");
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint)) continue;
+    fields.disabled = false;
+    status.textContent = "";
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if(fields.disabled || !form.reportValidity() || form.elements.website.value) return;
+      const body=new URLSearchParams(new FormData(form));
+      body.set("action","requestUnsubscribe");
+      const controller=new AbortController();
+      const timer=setTimeout(()=>controller.abort(),30000);
+      fields.disabled=true;
+      status.textContent="Submitting…";
+      try{
+        const response=await fetch(endpoint,{method:"POST",body,redirect:"follow",credentials:"omit",signal:controller.signal});
+        if(!response.ok)throw Error("HTTP error");
+        const result=await response.json();
+        if(result.kind!=="bw-newsletter"||result.ok!==true)throw Error("Unconfirmed");
+        form.reset();
+        status.textContent="Check your inbox for a verification email. You can also unsubscribe immediately using the link in any BW Briefing email.";
+      }catch(_){
+        status.textContent="We couldn't confirm receipt. Use the unsubscribe link in a newsletter or contact admin@beyondwestminster.uk.";
+      }finally{clearTimeout(timer);fields.disabled=false;}
+    });
+  }
 })();
