@@ -382,3 +382,26 @@ body { padding-bottom: var(--bw-banner-height, 0px); }
 .bw-embed-preferences h3 { font: 600 1.1rem/1.3 var(--serif); margin: 0 0 .45rem; }
 .bw-embed-preferences p { margin: .4rem 0 .8rem; }
 .bw-embed-pref-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+/* Voices of Beyond Westminster */
+.bw-voices { margin-block: 3rem 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--ink); }
+.bw-voices > .section-heading { margin: 0 0 1.25rem; }
+.bw-voices figure, .bw-voices blockquote { margin: 0; }
+.bw-voices-founder { display: grid; grid-template-columns: clamp(6rem, 16vw, 10rem) minmax(0, 1fr); align-items: center; gap: clamp(1.2rem, 4vw, 2.5rem); padding: clamp(1.25rem, 4vw, 2.5rem); border-top: 3px solid var(--accent); background: #f1eae8; }
+.bw-voices-founder blockquote p { margin: 0; font: 500 clamp(1.15rem, 2.8vw, 1.65rem)/1.45 var(--serif); letter-spacing: -.02em; }
+.bw-voices figcaption { color: var(--ink); font: 600 .9rem/1.4 var(--sans); }
+.bw-voices-founder figcaption { margin-top: 1.15rem; }
+.bw-voices-founder figcaption strong { display: block; color: var(--accent); font-size: 1rem; }
+.bw-voices-founder figcaption span { display: block; color: var(--muted); font-weight: 400; margin-top: .15rem; }
+.bw-voices-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
+.bw-voice { display: flex; flex-direction: column; min-width: 0; gap: 1.1rem; padding: 1.25rem; border: 1px solid var(--rule); }
+.bw-voice blockquote p { font: 1.05rem/1.55 var(--serif); margin: 0; }
+.bw-voice figcaption { display: flex; align-items: center; gap: .75rem; padding-top: .9rem; border-top: 1px solid var(--rule); margin-top: auto; }
+.bw-voice-portrait { display: grid; place-items: center; position: relative; overflow: hidden; flex: none; width: 3.2rem; aspect-ratio: 1; border-radius: 50%; background: #e4d5d8; color: var(--accent); font: 700 .85rem/1 var(--sans); }
+.bw-voice-portrait::after { content: ""; position: absolute; inset: 0; background-position: center; background-repeat: no-repeat; background-size: cover; }
+.bw-voices-founder .bw-voice-portrait { width: 100%; font-size: 1.8rem; }
+.bw-voice-miran::after { background-image: url("./images/testimonial-miran.webp"); background-size: 112%; }
+.bw-voice-violetta::after { background-image: url("./images/testimonial-violetta.webp"); }
+.bw-voice-talha::after { background-image: url("./images/testimonial-talha.webp"); }
+@media (max-width: 760px) { .bw-voices-grid { grid-template-columns: 1fr; gap: .75rem; } }
+@media (max-width: 480px) { .bw-voices-founder { grid-template-columns: 1fr; gap: 1rem; } .bw-voices-founder .bw-voice-portrait { width: 6.5rem; } }
