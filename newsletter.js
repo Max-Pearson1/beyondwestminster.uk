@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   // Public write-only endpoint; set after deploying and testing Apps Script.
-  const endpoint = "";
+  const endpoint = "https://script.google.com/macros/s/AKfycbxK7cvTmJZtDdtWkxRJ5Hz_0sMayU5vjsqpXHs8NWsNGIodt026wk_3BwTwSJcyRf3CUQ/exec";
   for (const form of document.querySelectorAll("[data-newsletter-form]")) {
     const fields = form.querySelector("fieldset");
     const status = form.querySelector("[role=status]");
