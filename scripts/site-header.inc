@@ -18,6 +18,7 @@
           </div>
           <div class="bw-directory-group">
             <h2>Beyond Westminster</h2>
+            <a href="/team/">Our team</a>
             <a href="/#voices-heading">Voices of BW</a>
             <a href="mailto:admin@beyondwestminster.uk">Contact us</a>
             <a href="/privacy.html">Privacy &amp; cookies</a>
