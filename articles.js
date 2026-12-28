@@ -57,6 +57,12 @@ function selectStories(articles, home) {
 
 // Only link to static pages confirmed to exist in this deployment.
 function staticArticleUrl(id) {
+  if (!/^\d{1,10}(?:\.\d{1,20})?$/.test(id)) return null;
+  try {
+    const paths = JSON.parse(document.querySelector('meta[name="bw-static-article-paths"]')?.content || "{}");
+    const path = paths[id];
+    if (typeof path === "string" && /^\/articles\/(?:\d{1,10}(?:\.\d{1,20})?|[a-z0-9]+(?:-[a-z0-9]+)*)\.html$/.test(path)) return path;
+  } catch (_) { /* Fall back to the old deployment manifest. */ }
   const manifest = document.querySelector('meta[name="bw-static-article-ids"]');
   const ids = (manifest?.content || "").split(",");
   return /^\d{1,10}(?:\.\d{1,20})?$/.test(id) && ids.includes(id)
@@ -172,9 +178,11 @@ function showArticle(articles) {
 async function start() {
   const status = document.getElementById("status");
 
+  const list = document.getElementById("article-list");
+  const mapped = !list && staticArticleUrl(new URLSearchParams(location.search).get("id"));
+  if (mapped) { location.replace(mapped); return; }
   try {
     const articles = await loadArticles();
-    const list = document.getElementById("article-list");
 
     status.textContent = list
       ? showArticleList(articles, list)

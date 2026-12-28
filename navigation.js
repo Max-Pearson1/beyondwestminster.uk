@@ -111,7 +111,7 @@
       const candidates=[...doc.querySelectorAll('#article-list article')].map(card=>{
         const a=card.querySelector('h2 a'); if(!a)return null;
         const link=new URL(a.getAttribute('href'),location.origin);
-        if(link.origin!==location.origin||!/^\/articles\/\d+(?:\.\d+)?\.html$/.test(link.pathname)||link.pathname===current.pathname||link.pathname==='/articles/'+new URLSearchParams(location.search).get('id')+'.html')return null;
+        if(link.origin!==location.origin||!/^\/articles\/(?:\d+(?:\.\d+)?|[a-z0-9]+(?:-[a-z0-9]+)*)\.html$/.test(link.pathname)||link.pathname===current.pathname||link.pathname==='/articles/'+new URLSearchParams(location.search).get('id')+'.html')return null;
         return {link:link.href,title:a.textContent,credit:card.querySelector('p')?.textContent||'',image:card.querySelector('img')?.getAttribute('src')};
       }).filter(Boolean);
       candidates.sort((a,b)=>Number(b.credit.split(' · ')[0].trim().toLowerCase()===section)-Number(a.credit.split(' · ')[0].trim().toLowerCase()===section));

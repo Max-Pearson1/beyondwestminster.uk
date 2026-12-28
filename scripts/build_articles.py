@@ -2,7 +2,8 @@
 """Build crawlable pages from the same public Published CSV the site uses."""
 import argparse
 import csv
-from datetime import date
+from datetime import date, datetime, timezone
+from zoneinfo import ZoneInfo
 import html
 import io
 import json
@@ -17,6 +18,7 @@ from site_navigation import refresh_navigation
 ORIGIN = "https://beyondwestminster.uk"
 FEED = "https://docs.google.com/spreadsheets/d/e/2PACX-1vROi4nS8ZTfWyfSAFdyLl3tEDXTuuuJ3gOpSUtfQ3f1VBoJW2tVMVdkiRrBEodab32ijj6ArPav-T23/pub?gid=1740518763&single=true&output=csv"
 ID = re.compile(r"\d{1,10}(?:\.\d{1,20})?\Z")
+SLUG = re.compile(r"(?=.{1,100}\Z)(?=.*[a-z])[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 REQUIRED = {"ID", "Headline", "Byline", "Section", "Summary", "Body"}
 NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 
@@ -50,10 +52,20 @@ def read_articles(content):
         row = {key: value or "" for key, value in row.items()}
         row["ID"], row["Headline"] = article_id, headline
         rows.append(row)
+    paths = set()
+    for row in rows:
+        slug = row.get("Slug", "").strip()
+        if slug and not SLUG.fullmatch(slug):
+            raise ValueError(f"Invalid article slug: {slug!r}")
+        row["Slug"] = slug
+        path = article_path(row)
+        if path in paths:
+            raise ValueError(f"Duplicate article path: {path}")
+        paths.add(path)
     return sorted(rows, key=lambda r: float(r["ID"]), reverse=True)
 
 def article_path(article):
-    return f'/articles/{article["ID"]}.html'
+    return f'/articles/{article.get("Slug") or article["ID"]}.html'
 
 def image_url(site, article):
     filename = article.get("Image", "").strip()
@@ -85,21 +97,40 @@ def clean_metadata(value, limit):
     return value[:limit-1].rsplit(" ", 1)[0] + "…"
 
 def verified_date(value):
-    # Only explicit ISO dates from the published feed; never infer from IDs.
+    # Preserve known dates; require an explicit timezone for timestamps.
     try:
-        return date.fromisoformat(value.strip()).isoformat()
-    except (ValueError, AttributeError):
+        value = value.strip()
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+            return date.fromisoformat(value).isoformat()
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})", value):
+            return ""
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return parsed.astimezone(timezone.utc).isoformat()
+    except (ValueError, AttributeError, OverflowError):
         return ""
+
+def local_date(value):
+    if "T" in value:
+        return datetime.fromisoformat(value).astimezone(ZoneInfo("Europe/London")).date()
+    return date.fromisoformat(value)
+
+def publication_dates(article):
+    published = verified_date(article.get("Published Date", ""))
+    modified = verified_date(article.get("Modified Date", ""))
+    if not published or (modified and (
+        (datetime.fromisoformat(modified) < datetime.fromisoformat(published))
+        if "T" in published and "T" in modified
+        else local_date(modified) < local_date(published)
+    )):
+        modified = ""
+    return published, modified
 
 def render_detail(site, template, article):
     url = ORIGIN + article_path(article)
     seo_title = (article.get("SEO Title") or article["Headline"]).strip()
     title = seo_title + " | Beyond Westminster"
     description = clean_metadata(article.get("SEO Description") or article["Summary"] or article["Body"], 160)
-    published = verified_date(article.get("Published Date", ""))
-    modified = verified_date(article.get("Modified Date", ""))
-    if not published or (modified and modified < published):
-        modified = ""
+    published, modified = publication_dates(article)
     metadata = (
         f'<title>{esc(title)}</title>\n'
         f'  <meta name="description" content="{esc(description)}">\n'
@@ -127,7 +158,7 @@ def render_detail(site, template, article):
         authors = [name.strip() for name in article["Byline"].split(",") if name.strip()]
         structured["author"] = [{"@type": "Organization" if re.search(r"\bteam\b|Beyond Westminster", name, re.I) else "Person", "name": name} for name in authors]
     for key, prop, value in [("datePublished", "article:published_time", published), ("dateModified", "article:modified_time", modified)]:
-        if value:
+        if "T" in value:
             structured[key] = value
             metadata += f'\n  <meta property="{prop}" content="{value}">'
     if image:
@@ -158,9 +189,9 @@ def render_detail(site, template, article):
         marker = f'<{tag} id="{field}"></{tag}>'
         text = replace_once(text, marker, f'<{tag} id="{field}">{esc(value)}</{tag}>')
     if published:
-        date_markup = f'<p class="bw-reading-time">Published <time datetime="{published}">{date.fromisoformat(published).strftime("%d %B %Y")}</time>'
+        date_markup = f'<p class="bw-reading-time">Published <time datetime="{published}">{local_date(published).strftime("%d %B %Y")}</time>'
         if modified and modified != published:
-            date_markup += f' · Updated <time datetime="{modified}">{date.fromisoformat(modified).strftime("%d %B %Y")}</time>'
+            date_markup += f' · Updated <time datetime="{modified}">{local_date(modified).strftime("%d %B %Y")}</time>'
         text = text.replace('<div id="body">', date_markup + '</p><div id="body">', 1)
     image_markup = photo(site, article, "lead-image", True)
     if image_markup:
@@ -177,15 +208,14 @@ def write_sitemap(site, articles):
     root = ET.parse(path).getroot()
     for node in list(root):
         loc = node.find(f"{{{NS}}}loc")
-        if loc is not None and (loc.text or "").startswith(ORIGIN + "/article.html?"):
+        if loc is not None and (loc.text or "").startswith((ORIGIN + "/article.html?", ORIGIN + "/articles/")):
             root.remove(node)
     for article in articles:
         url = ET.SubElement(root, f"{{{NS}}}url")
         ET.SubElement(url, f"{{{NS}}}loc").text = ORIGIN + article_path(article)
-        published = verified_date(article.get("Published Date", ""))
-        modified = verified_date(article.get("Modified Date", ""))
+        published, modified = publication_dates(article)
         if published:
-            ET.SubElement(url, f"{{{NS}}}lastmod").text = max(published, modified)
+            ET.SubElement(url, f"{{{NS}}}lastmod").text = modified or published
     ET.register_namespace("", NS)
     ET.indent(root, space="  ")
     ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
@@ -195,9 +225,20 @@ def build(site, articles):
     target = site / "articles"
     target.mkdir(exist_ok=True)
     for article in articles:
-        (target / (article["ID"] + ".html")).write_text(render_detail(site, detail, article), encoding="utf-8")
+        dest = article_path(article)
+        (target / Path(dest).name).write_text(render_detail(site, detail, article), encoding="utf-8")
+        if article.get("Slug"):
+            canonical = ORIGIN + dest
+            redirect = (
+                '<!doctype html><html lang="en-GB"><head><meta charset="utf-8">'
+                f'<title>Article moved | Beyond Westminster</title><link rel="canonical" href="{canonical}">'
+                f'<meta http-equiv="refresh" content="0;url={dest}"></head>'
+                f'<body><p>This article has moved. <a href="{dest}">Read the article.</a></p></body></html>'
+            )
+            (target / (article["ID"] + ".html")).write_text(redirect, encoding="utf-8")
     ids = ",".join(a["ID"] for a in articles)
-    marker = f'<meta name="bw-static-article-ids" content="{ids}">'
+    paths = esc(json.dumps({a["ID"]: article_path(a) for a in articles}, separators=(",", ":")))
+    marker = f'<meta name="bw-static-article-ids" content="{ids}">\n  <meta name="bw-static-article-paths" content="{paths}">'
     # A legacy URL remains readable and gets the corresponding static canonical.
     for filename in ("article.html", "articles.html", "index.html"):
         path = site / filename
@@ -216,7 +257,7 @@ def build(site, articles):
     # Invalidate cached scripts on pages that now have prerendered content.
     for path in site.rglob("*.html"):
         text = path.read_text(encoding="utf-8")
-        updated = text.replace("analytics.js?v=20261225-2", "analytics.js?v=20261227-newsletter").replace("style.css?v=20261226-1", "style.css?v=20261227-newsletter").replace('src="./articles.js"', 'src="./articles.js?v=20261226-seo"')
+        updated = text.replace("analytics.js?v=20261225-2", "analytics.js?v=20261227-newsletter").replace("style.css?v=20261226-1", "style.css?v=20261227-newsletter").replace('src="./articles.js"', 'src="./articles.js?v=20261227-slugs"')
         if updated != text:
             path.write_text(updated, encoding="utf-8")
 
