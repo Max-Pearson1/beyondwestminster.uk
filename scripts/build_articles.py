@@ -14,6 +14,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import quote
 from site_navigation import refresh_navigation
+from build_profiles import build_profiles, load_profiles, matched_authors, byline_html, profile_path
 
 ORIGIN = "https://beyondwestminster.uk"
 FEED = "https://docs.google.com/spreadsheets/d/e/2PACX-1vROi4nS8ZTfWyfSAFdyLl3tEDXTuuuJ3gOpSUtfQ3f1VBoJW2tVMVdkiRrBEodab32ijj6ArPav-T23/pub?gid=1740518763&single=true&output=csv"
@@ -125,7 +126,8 @@ def publication_dates(article):
         modified = ""
     return published, modified
 
-def render_detail(site, template, article):
+def render_detail(site, template, article, profiles=None):
+    profiles = profiles or {}
     url = ORIGIN + article_path(article)
     seo_title = (article.get("SEO Title") or article["Headline"]).strip()
     title = seo_title + " | Beyond Westminster"
@@ -156,7 +158,11 @@ def render_detail(site, template, article):
     }
     if article["Byline"]:
         authors = [name.strip() for name in article["Byline"].split(",") if name.strip()]
-        structured["author"] = [{"@type": "Organization" if re.search(r"\bteam\b|Beyond Westminster", name, re.I) else "Person", "name": name} for name in authors]
+        structured["author"] = [
+            {"@type": "Person", "name": name, "url": ORIGIN + profile_path(p)}
+            if p else {"@type": "Organization" if re.search(r"\bteam\b|Beyond Westminster", name, re.I) else "Person", "name": name}
+            for name, p in matched_authors(article, profiles)
+        ]
     for key, prop, value in [("datePublished", "article:published_time", published), ("dateModified", "article:modified_time", modified)]:
         if "T" in value:
             structured[key] = value
@@ -184,10 +190,9 @@ def render_detail(site, template, article):
     text = replace_once(text, '<article id="article-detail" hidden>', '<article id="article-detail">')
     for tag, field in [("p", "section"), ("h1", "headline"), ("p", "summary"), ("p", "byline"), ("div", "body")]:
         value = article[field.capitalize()]
-        if field == "byline" and value:
-            value = "By " + value
+        markup = byline_html(article, profiles) if field == "byline" else esc(value)
         marker = f'<{tag} id="{field}"></{tag}>'
-        text = replace_once(text, marker, f'<{tag} id="{field}">{esc(value)}</{tag}>')
+        text = replace_once(text, marker, f'<{tag} id="{field}">{markup}</{tag}>')
     if published:
         date_markup = f'<p class="bw-reading-time">Published <time datetime="{published}">{local_date(published).strftime("%d %B %Y")}</time>'
         if modified and modified != published:
@@ -220,13 +225,14 @@ def write_sitemap(site, articles):
     ET.indent(root, space="  ")
     ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
 
-def build(site, articles):
+def build(site, articles, profiles=None):
+    profiles = profiles or {}
     detail = (site / "article.html").read_text(encoding="utf-8")
     target = site / "articles"
     target.mkdir(exist_ok=True)
     for article in articles:
         dest = article_path(article)
-        (target / Path(dest).name).write_text(render_detail(site, detail, article), encoding="utf-8")
+        (target / Path(dest).name).write_text(render_detail(site, detail, article, profiles), encoding="utf-8")
         if article.get("Slug"):
             canonical = ORIGIN + dest
             redirect = (
@@ -254,6 +260,7 @@ def build(site, articles):
             text = replace_once(text, '<p id="status" role="status">Loading articles…</p>', '<p id="status" role="status"></p>' if articles else '<p id="status" role="status">No articles published yet.</p>')
         path.write_text(text, encoding="utf-8")
     write_sitemap(site, articles)
+    build_profiles(site, articles, profiles, article_path)
     # Invalidate cached scripts on pages that now have prerendered content.
     for path in site.rglob("*.html"):
         text = path.read_text(encoding="utf-8")
@@ -267,6 +274,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--site", type=Path, required=True)
     parser.add_argument("--csv", type=Path, help="Use a local Published CSV for testing.")
+    parser.add_argument('--profiles-json', type=Path, help='Use local fictional profile fixture.')
     args = parser.parse_args()
     if args.csv:
         content = args.csv.read_text(encoding="utf-8-sig")
@@ -278,7 +286,8 @@ def main():
             raise ValueError("Published feed exceeds build size limit")
         content = content.decode("utf-8-sig")
     articles = read_articles(content)
-    build(args.site, articles)
+    profiles = load_profiles(args.profiles_json) if args.profiles_json or not args.csv else {}
+    build(args.site, articles, profiles)
     print(f"Generated {len(articles)} crawlable article pages.")
 
 if __name__ == "__main__":
