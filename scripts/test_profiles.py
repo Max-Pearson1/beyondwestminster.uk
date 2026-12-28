@@ -1,5 +1,9 @@
 """Fictional profile tests; never contact production membership data."""
+import base64
+import hashlib
+import io
 import json
+from PIL import Image, PngImagePlugin
 import tempfile
 import unittest
 from pathlib import Path
@@ -23,6 +27,30 @@ class Profiles(unittest.TestCase):
         for p in (dict(profile,email="private@example.invalid"),dict(profile,bio="Contact me at private@example.invalid"),dict(profile,photo="https://example.invalid/image.jpg"),dict(profile,slug="../private")):
             with self.assertRaises(ValueError):
                 validate({"profiles":[p]})
+    def test_photo_artifact_and_withdrawal(self):
+        buf = io.BytesIO()
+        meta = PngImagePlugin.PngInfo()
+        meta.add_text("private", "fictional metadata")
+        Image.new("RGB", (600, 400), "blue").save(buf, "PNG", pnginfo=meta)
+        raw = buf.getvalue()
+        photo = "images/profile-" + A + "-" + hashlib.sha256(raw).hexdigest() + ".jpg"
+        valid = dict(profile, photo=photo, photoData=base64.b64encode(raw).decode())
+        for bad in (dict(valid, photoData="bad"), dict(valid, photo=photo.replace(A, B)), dict(valid, photoData=""), dict(valid, photo=""), dict(valid, photo="images/profile-legacy.jpg")):
+            with self.assertRaises(ValueError):
+                validate({"profiles":[bad]})
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp)
+            (site/"sitemap.xml").write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>')
+            build_profiles(site, [article], validate({"profiles":[valid]}), article_path)
+            with Image.open(site/photo) as im:
+                self.assertEqual(im.format, "JPEG")
+                self.assertLessEqual(max(im.size), 448)
+                self.assertNotIn("private", im.info)
+                self.assertFalse(im.getexif())
+            self.assertIn(photo, (site/"team"/(A+".html")).read_text())
+            build_profiles(site, [article], validate({"profiles":[profile]}), article_path)
+            self.assertFalse((site/photo).exists())
+            self.assertNotIn(photo, (site/"team"/(A+".html")).read_text())
     def test_static_and_withdrawal(self):
         with tempfile.TemporaryDirectory() as tmp:
             site=Path(tmp)
