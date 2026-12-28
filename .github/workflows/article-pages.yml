@@ -25,8 +25,10 @@ jobs:
           mkdir _site
           git archive HEAD | tar -x -C _site
           rm -rf _site/.github
-          rm -f _site/scripts/build_articles.py
-      - name: Generate published article pages and sitemap
+          rm -f _site/scripts/build_articles.py _site/scripts/build_profiles.py _site/scripts/test_profiles.py
+      - name: Test author profile privacy and linking
+        run: python3 scripts/test_profiles.py
+      - name: Generate published article pages, author profiles and sitemap
         run: python3 scripts/build_articles.py --site _site
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
