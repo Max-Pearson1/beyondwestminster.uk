@@ -26,10 +26,18 @@ jobs:
           git archive HEAD | tar -x -C _site
           rm -rf _site/.github
           rm -f _site/scripts/build_articles.py _site/scripts/build_profiles.py _site/scripts/test_profiles.py
+      - name: Install image decoder
+        run: python3 -m pip install Pillow==12.2.0
       - name: Test author profile privacy and linking
         run: python3 scripts/test_profiles.py
       - name: Generate published article pages, author profiles and sitemap
-        run: python3 scripts/build_articles.py --site _site
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            printf '%s' '{"profiles":[]}' > "$RUNNER_TEMP/bw-test-profiles.json"
+            python3 scripts/build_articles.py --site _site --profiles-json "$RUNNER_TEMP/bw-test-profiles.json"
+          else
+            python3 scripts/build_articles.py --site _site
+          fi
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
