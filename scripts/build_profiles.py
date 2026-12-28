@@ -1,15 +1,19 @@
 """Build author pages exclusively from the consent-checked public projection."""
+import base64
+import hashlib
+import io
 import html
 import json
 import re
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from PIL import Image
 
 ORIGIN = "https://beyondwestminster.uk"
 FEED = "https://script.google.com/macros/s/AKfycbx9ORr5b539a_8dLtTVyx-Vzg-Hak9q_l3QUvdBlRmrd37n8flwhtdCW5RRsPTvlE57/exec"
 ID = re.compile(r"p-[a-f0-9]{24}\Z")
-PHOTO = re.compile(r"/?images/profile-[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp)\Z")
+PHOTO = re.compile(r"images/profile-(p-[a-f0-9]{24})-([a-f0-9]{64})\.jpg\Z")
 KEYS = {"id", "name", "role", "department", "bio", "photo", "slug"}
 NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 
@@ -21,7 +25,7 @@ def validate(data):
         raise ValueError("Invalid public profile schema")
     result = {}
     for p in data["profiles"]:
-        if (not isinstance(p, dict) or set(p) != KEYS or
+        if (not isinstance(p, dict) or set(p) not in (KEYS, KEYS | {"photoData"}) or
                 any(not isinstance(v, str) for v in p.values()) or
                 not ID.fullmatch(p["id"]) or p["id"] != p["slug"] or p["id"] in result
                 or not p["name"].strip() or len(p["name"]) > 200
@@ -32,6 +36,10 @@ def validate(data):
         if any(re.search(r"@|https?://|(?:\+?\d[\s().-]*){7,}", p[k], re.I)
                for k in ("name", "role", "department", "bio")):
             raise ValueError("Private contact information in profile")
+        if p["photo"]:
+            photo_bytes(p)
+        elif p.get("photoData"):
+            raise ValueError("Unexpected photo payload")
         result[p["id"]] = p
     return result
 
@@ -42,8 +50,8 @@ def load_profiles(path=None):
         else:
             req = urllib.request.Request(FEED, headers={"User-Agent": "BeyondWestminsterProfileBuilder/1.0"})
             with urllib.request.urlopen(req, timeout=45) as response:
-                raw = response.read(2_000_001)
-        if len(raw) > 2_000_000:
+                raw = response.read(20_000_001)
+        if len(raw) > 20_000_000:
             raise ValueError("Profile feed too large")
         return validate(json.loads(raw))
     except Exception:
@@ -52,6 +60,42 @@ def load_profiles(path=None):
         # Fail closed: never reuse an old list or emit response body into build logs.
         print("Public profile feed unavailable; publishing no profiles in this build.")
         return {}
+
+def photo_bytes(p):
+    match = PHOTO.fullmatch(p["photo"])
+    encoded = p.get("photoData", "")
+    if not match or match[1] != p["id"] or not encoded or len(encoded) > 1_400_000:
+        raise ValueError("Unapproved profile image")
+    try:
+        raw = base64.b64decode(encoded, validate=True)
+        if len(raw) > 1_000_000 or hashlib.sha256(raw).hexdigest() != match[2]:
+            raise ValueError("Photograph fingerprint mismatch")
+        with Image.open(io.BytesIO(raw), formats=["JPEG", "PNG"]) as image:
+            if not (1 <= image.width <= 2048 and 1 <= image.height <= 2048) or getattr(image, "n_frames", 1) != 1:
+                raise ValueError("Invalid photograph dimensions")
+            image.verify()
+        with Image.open(io.BytesIO(raw), formats=["JPEG", "PNG"]) as image:
+            image.load()
+            image.thumbnail((448, 448), Image.Resampling.LANCZOS)
+            rgba = image.convert("RGBA")
+            clean = Image.new("RGB", rgba.size, "white")
+            clean.paste(rgba, mask=rgba.getchannel("A"))
+            out = io.BytesIO()
+            clean.save(out, "JPEG", quality=85, optimize=True)
+            return out.getvalue()
+    except Exception:
+        raise ValueError("Invalid profile photograph") from None
+
+def materialize_photos(site, profiles):
+    images = site / "images"
+    images.mkdir(exist_ok=True)
+    # Only generated, content-addressed author photographs are removed.
+    for path in images.glob("profile-p-*.jpg"):
+        if PHOTO.fullmatch("images/" + path.name):
+            path.unlink()
+    for p in profiles.values():
+        if p["photo"]:
+            (site / p["photo"]).write_bytes(photo_bytes(p))
 
 def profile_path(p):
     return "/team/" + p["slug"] + ".html"
@@ -110,6 +154,7 @@ def page(title, desc, path, body, structured=None):
 <footer class="site-footer"></footer></body></html>"""
 
 def build_profiles(site, articles, profiles, article_path):
+    materialize_photos(site, profiles)
     directory = site / "team"
     directory.mkdir(exist_ok=True)
     # Remove only generated opaque profile files. Withdrawal must not leave a stale page.
