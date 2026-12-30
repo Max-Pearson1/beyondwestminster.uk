@@ -119,6 +119,14 @@
       newsletterRequestCounted = true;
       gtag("event", "newsletter_signup_request", {send_to: ID, form_placement: placement, page_location: pageLocation, page_referrer: pageReferrer});
     });
+    document.addEventListener("bw:partnership-enquiry", () => {
+      if (window["ga-disable-" + ID] || readChoice() !== "accepted") return;
+      gtag("event", "partnership_enquiry", {
+        send_to: ID,
+        page_location: pageLocation,
+        page_referrer: pageReferrer
+      });
+    });
     const script = document.createElement("script");
     script.async = true;
     script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ID);
