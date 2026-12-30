@@ -39,6 +39,7 @@
       if (result.ok === true) {
         form.reset();
         status.textContent = "Thank you. Your enquiry has been received by the Beyond Westminster team.";
+        document.dispatchEvent(new CustomEvent("bw:partnership-enquiry"));
       } else {
         status.textContent = typeof result.message === "string" ? result.message :
           "Your enquiry could not be confirmed. Please contact us by email.";
