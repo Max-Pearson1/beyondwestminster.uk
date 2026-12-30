@@ -8,12 +8,15 @@
   const settings = document.getElementById("bw-cookie-settings");
   const accept = document.getElementById("bw-cookie-accept");
   const decline = document.getElementById("bw-cookie-decline");
+  if (!banner || !settings || !accept || !decline) return;
+  let memoryChoice = null;
+  let currentChoice = null;
   let started = false;
   let openedFromSettings = false;
 
   function readChoice() {
     try {
-      const record = JSON.parse(localStorage.getItem(KEY));
+      const record = memoryChoice || JSON.parse(localStorage.getItem(KEY));
       if (record && ["accepted", "declined"].includes(record.choice) &&
           Number.isFinite(record.time) && Date.now() >= record.time &&
           Date.now() - record.time < MAX_AGE) return record.choice;
@@ -22,9 +25,15 @@
   }
 
   function saveChoice(choice) {
+    const record = { choice, time: Date.now() };
     try {
-      localStorage.setItem(KEY, JSON.stringify({ choice, time: Date.now() }));
-    } catch (_) { /* Respect the choice for this page even without storage. */ }
+      localStorage.setItem(KEY, JSON.stringify(record));
+      memoryChoice = null;
+      return true;
+    } catch (_) {
+      memoryChoice = record;
+      return false;
+    }
   }
 
   function articlePath(path) {
@@ -51,7 +60,10 @@
   }
 
   function startAnalytics() {
-    if (started) return;
+    if (started) {
+      window["ga-disable-" + ID] = false;
+      return;
+    }
     started = true;
     window["ga-disable-" + ID] = false;
     window.dataLayer = window.dataLayer || [];
@@ -150,14 +162,15 @@
   }
 
   function choose(choice) {
-    saveChoice(choice);
+    const persisted = saveChoice(choice);
+    currentChoice = choice;
     closeBanner();
     if (choice === "accepted") {
       startAnalytics();
     } else {
       stopAnalytics();
       // Unload the tag after withdrawal; never send a consent ping to Google.
-      if (started && readChoice() !== "accepted") location.reload();
+      if (started && persisted) location.reload();
     }
   }
 
@@ -177,6 +190,7 @@
   if ("ResizeObserver" in window) new ResizeObserver(updateSpace).observe(banner);
 
   const initial = readChoice();
+  currentChoice = initial;
   if (initial === "accepted") {
     startAnalytics();
   } else {
@@ -187,12 +201,14 @@
   // A change in another tab, or a page restored from browser history.
   function syncChoice() {
     const choice = readChoice();
+    if (choice === currentChoice) return;
+    currentChoice = choice;
     if (choice === "accepted") {
       closeBanner();
       startAnalytics();
     } else {
       stopAnalytics();
-      if (started) { location.reload(); return; }
+      if (started && !memoryChoice) { location.reload(); return; }
       if (choice === "declined") closeBanner();
       else openBanner(false);
     }
@@ -203,4 +219,6 @@
   window.addEventListener("pageshow", event => {
     if (event.persisted) syncChoice();
   });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) syncChoice(); });
+  setInterval(syncChoice, 60000);
 })();
