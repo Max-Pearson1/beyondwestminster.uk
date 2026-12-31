@@ -4,6 +4,10 @@
   const endpoint = "https://script.google.com/macros/s/AKfycbxK7cvTmJZtDdtWkxRJ5Hz_0sMayU5vjsqpXHs8NWsNGIodt026wk_3BwTwSJcyRf3CUQ/exec";
   // Set true to resume public newsletter registrations.
   const registrationsEnabled = false;
+  for (const notice of document.querySelectorAll("[data-newsletter-paused]")) {
+    notice.hidden = registrationsEnabled;
+    notice.style.display = registrationsEnabled ? "none" : "";
+  }
   for (const section of document.querySelectorAll("[data-newsletter-signup]")) {
     section.hidden = !registrationsEnabled;
     section.style.display = registrationsEnabled ? "" : "none";
