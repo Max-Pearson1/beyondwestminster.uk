@@ -110,9 +110,19 @@
     <section class="opp-news" aria-labelledby="get-involved-heading" style="margin-bottom: 2rem">
       <div>
         <h2 id="get-involved-heading">Want to get involved?</h2>
-        <p>Join the team at Beyond Westminster. Read how we use application information in our <a href="./privacy.html#joining-the-team">privacy notice</a> before applying.</p>
+        <p id="team-application-copy">Interested in joining Beyond Westminster? Contact us by email for more information.</p>
       </div>
-      <a class="opp-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSetFm8CTjP47NF9J9xpmtTnIgz8JSauIBR6PlyXyu45DRkqdg/viewform">Apply to get involved</a>
+      <a class="opp-primary" id="team-application-link" href="mailto:admin@beyondwestminster.uk?subject=Joining%20Beyond%20Westminster">Contact us</a>
+      <script>
+        (() => {
+          const teamApplicationsEnabled = false;
+          if (!teamApplicationsEnabled) return;
+          const link = document.getElementById("team-application-link");
+          link.href = "https://docs.google.com/forms/d/e/1FAIpQLSetFm8CTjP47NF9J9xpmtTnIgz8JSauIBR6PlyXyu45DRkqdg/viewform";
+          link.textContent = "Apply to get involved";
+          document.getElementById("team-application-copy").innerHTML = 'Join the team at Beyond Westminster. Read how we use application information in our <a href="./privacy.html#joining-the-team">privacy notice</a> before applying.';
+        })();
+      </script>
     </section>
     <section class="bw-embed bw-instagram" data-bw-embed="instagram" aria-label="Instagram">
       <div class="bw-embed-notice" data-bw-embed-notice>
