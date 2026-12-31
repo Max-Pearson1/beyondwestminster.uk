@@ -47,6 +47,7 @@
     });
   }
   for (const form of document.querySelectorAll("[data-unsubscribe-form]")) {
+    if (!registrationsEnabled) continue;
     const fields = form.querySelector("fieldset");
     const status = form.querySelector("[role=status]");
     if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint)) continue;
