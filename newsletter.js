@@ -2,7 +2,14 @@
   "use strict";
   // Public write-only endpoint; set after deploying and testing Apps Script.
   const endpoint = "https://script.google.com/macros/s/AKfycbxK7cvTmJZtDdtWkxRJ5Hz_0sMayU5vjsqpXHs8NWsNGIodt026wk_3BwTwSJcyRf3CUQ/exec";
+  // Set true to resume public newsletter registrations.
+  const registrationsEnabled = false;
+  for (const section of document.querySelectorAll("[data-newsletter-signup]")) {
+    section.hidden = !registrationsEnabled;
+    section.style.display = registrationsEnabled ? "" : "none";
+  }
   for (const form of document.querySelectorAll("[data-newsletter-form]")) {
+    if (!registrationsEnabled) continue;
     const fields = form.querySelector("fieldset");
     const status = form.querySelector("[role=status]");
     if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint)) continue;
