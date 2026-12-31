@@ -2,6 +2,15 @@
   "use strict";
   // Public write-only Apps Script endpoint; the Sheet remains private.
   const endpoint = "https://script.google.com/macros/s/AKfycbzIjLCCsAvQWSun_cc9LDomkqkG2IuUsDwIlk8Muale0jjQG3FT7nJRITgMK8ZCdJOm/exec";
+  // Set true to restore the online partnership enquiry form.
+  const partnershipEnquiriesEnabled = false;
+  if (!partnershipEnquiriesEnabled) return;
+  const section = document.getElementById("enquire");
+  const link = document.getElementById("partnership-enquiry-link");
+  const layout = document.getElementById("partnership-layout");
+  if (section) { section.hidden = false; section.style.display = ""; }
+  if (link) link.href = "#enquire";
+  if (layout) layout.style.gridTemplateColumns = "";
   const form = document.querySelector("#partnership-form");
   const fields = document.querySelector("#partnership-fields");
   const status = document.querySelector("#partnership-status");
